@@ -184,6 +184,20 @@ function landscapeSvg(index){
     add('<rect x="'+(x-crownW/2)+'" y="'+(base-trunkH-crownH)+'" width="'+crownW+'" height="'+crownH+'" fill="'+color+'"/>');
     add('<rect x="'+(x-crownW/2+4*scale)+'" y="'+(base-trunkH-crownH-5*scale)+'" width="'+(crownW-8*scale)+'" height="'+(crownH*.45)+'" fill="#78a57b"/>');
   };
+  const horse=(x,base,coat,mane)=>{
+    add('<rect x="'+(x+3)+'" y="'+(base-8)+'" width="11" height="4" fill="'+coat+'"/>');
+    add('<rect x="'+(x+11)+'" y="'+(base-10)+'" width="4" height="6" fill="'+coat+'"/>');
+    add('<rect x="'+(x+13)+'" y="'+(base-12)+'" width="4" height="4" fill="'+coat+'"/>');
+    add('<rect x="'+(x+16)+'" y="'+(base-10)+'" width="2" height="2" fill="'+coat+'"/>');
+    add('<rect x="'+(x+10)+'" y="'+(base-11)+'" width="3" height="4" fill="'+mane+'"/>');
+    add('<rect x="'+(x+1)+'" y="'+(base-9)+'" width="2" height="3" fill="'+mane+'"/>');
+    add('<rect x="'+x+'" y="'+(base-7)+'" width="2" height="2" fill="'+mane+'"/>');
+    add('<rect x="'+(x+5)+'" y="'+(base-4)+'" width="2" height="4" fill="'+mane+'"/>');
+    add('<rect x="'+(x+9)+'" y="'+(base-4)+'" width="2" height="4" fill="'+mane+'"/>');
+    add('<rect x="'+(x+13)+'" y="'+(base-4)+'" width="2" height="4" fill="'+mane+'"/>');
+    add('<rect x="'+(x+16)+'" y="'+(base-4)+'" width="2" height="4" fill="'+mane+'"/>');
+    add('<rect x="'+(x+15)+'" y="'+(base-11)+'" width="1" height="1" fill="#282521"/>');
+  };
   const building=(x,w,top,color,base=62,apartment=false)=>{
     add('<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+(base-top)+'" fill="'+color+'" stroke="#637d77" stroke-width="1"/>');
     add('<rect x="'+(x+3)+'" y="'+(base-3)+'" width="'+(w-6)+'" height="3" fill="#7e8e79"/>');
@@ -234,16 +248,16 @@ function landscapeSvg(index){
       building(86,62,13,'#b9c4bf',66,true);
       building(464,54,17,'#c4bca3',66);
       building(530,52,30,'#8fa3a7',66);
-      add('<rect x="185" y="35" width="260" height="27" fill="#d9d8c8" stroke="#657c74" stroke-width="2"/>');
+      add('<rect x="185" y="35" width="260" height="15" fill="#d9d8c8" stroke="#657c74" stroke-width="2"/>');
       add('<path d="M168 36L202 17H428L462 36Z" fill="#f4f1df" stroke="#657c74" stroke-width="2"/>');
       add('<path d="M180 37H450" stroke="#fffdf3" stroke-width="3"/>');
-      add('<rect x="195" y="39" width="240" height="11" fill="#b9c9c1"/>');
+      add('<rect x="195" y="38" width="240" height="10" fill="#b9c9c1"/>');
       for(let x=198;x<432;x+=18){
-        add('<rect x="'+x+'" y="41" width="11" height="7" fill="#93b9bd" stroke="#74877d" stroke-width="1"/>');
-        add('<rect x="'+(x+2)+'" y="43" width="3" height="3" fill="#e9f0dc"/>');
+        add('<rect x="'+x+'" y="39" width="11" height="7" fill="#93b9bd" stroke="#74877d" stroke-width="1"/>');
+        add('<rect x="'+(x+2)+'" y="41" width="3" height="3" fill="#e9f0dc"/>');
       }
-      add('<path d="M190 52H440M190 58H440" stroke="#9ba795" stroke-width="2"/>');
-      add('<rect x="306" y="51" width="18" height="11" fill="#8f8064"/>');
+      add('<path d="M190 48H440M190 50H440" stroke="#9ba795" stroke-width="1"/>');
+      add('<rect x="306" y="44" width="18" height="6" fill="#8f8064"/>');
     }else{
       building(18,54,23,'#9faeac',66);
       building(86,62,13,'#b9c4bf',66,true);
@@ -259,9 +273,12 @@ function landscapeSvg(index){
     add('<path d="M0 80H600" stroke="#f5e8b5" stroke-width="2" stroke-dasharray="20 14"/>');
     add('<path d="M0 88H600" stroke="#59635e" stroke-width="2"/>');
     if(index===7){
-      add('<rect x="180" y="59" width="270" height="3" fill="#85b871"/>');
-      add('<path d="M180 60H450M180 62H450" stroke="#fff9e8" stroke-width="1"/>');
-      for(let x=184;x<450;x+=24)add('<rect x="'+x+'" y="59" width="2" height="3" fill="#f5f0dc"/>');
+      add('<rect x="180" y="50" width="270" height="12" fill="#85b871"/>');
+      add('<path d="M180 51H450M180 61H450" stroke="#fff9e8" stroke-width="1"/>');
+      for(let x=184;x<450;x+=24)add('<rect x="'+x+'" y="50" width="2" height="12" fill="#f5f0dc"/>');
+      horse(225,60,'#a7633d','#493229');
+      horse(312,60,'#dfd7bf','#69675d');
+      horse(398,60,'#70462f','#302622');
     }
   }
   if(kind==='shops'){
