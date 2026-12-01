@@ -259,9 +259,9 @@ function landscapeSvg(index){
     add('<path d="M0 80H600" stroke="#f5e8b5" stroke-width="2" stroke-dasharray="20 14"/>');
     add('<path d="M0 88H600" stroke="#59635e" stroke-width="2"/>');
     if(index===7){
-      add('<rect x="180" y="68" width="270" height="10" fill="#85b871"/>');
-      add('<path d="M180 69H450M180 77H450" stroke="#fff9e8" stroke-width="2"/>');
-      for(let x=184;x<450;x+=24)add('<rect x="'+x+'" y="67" width="3" height="12" fill="#f5f0dc"/>');
+      add('<rect x="180" y="60" width="270" height="4" fill="#85b871"/>');
+      add('<path d="M180 61H450M180 63H450" stroke="#fff9e8" stroke-width="1"/>');
+      for(let x=184;x<450;x+=24)add('<rect x="'+x+'" y="60" width="2" height="4" fill="#f5f0dc"/>');
     }
   }
   if(kind==='shops'){
