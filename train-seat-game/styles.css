@@ -51,7 +51,7 @@ body{background-color:#d8dfbd;background-image:linear-gradient(90deg,#cbd5b0 1px
 @media(max-width:640px){.cabin{grid-template-columns:34px 20px repeat(3,minmax(0,1fr)) 20px repeat(3,minmax(0,1fr)) 20px 34px;grid-template-rows:minmax(45px,1fr) 58px minmax(45px,1fr);column-gap:2px;padding:5px 2px}.car-shell{padding:4px 10px 9px}.car{min-width:0;min-height:215px;padding:8px 6px;gap:5px}.aisle-row{padding:0 5px;gap:7px}.strap-spots{gap:5px}.strap-spot{height:44px;min-width:26px}.strap-handle{top:8px}.seat{min-height:43px}.seat .avatar{width:23px;height:32px}.car-door{font-size:7px}.driver{width:46px}}
 
 
-/* 右端を運転室壁、左端だけを連結部にした7席ロングシート */
+/* 左端だけを連結部にした7席ロングシート */
 .cabin{grid-template-columns:16px repeat(2,minmax(0,1fr)) 20px repeat(3,minmax(0,1fr)) 20px repeat(2,minmax(0,1fr));grid-template-rows:minmax(72px,1fr) 74px minmax(72px,1fr);column-gap:4px;row-gap:0;padding:7px 3px}
 .aisle-row{grid-column:1/11!important;grid-row:2!important}.car-door{grid-column:auto;min-height:0}.coupler-gap{grid-column:1;grid-row:1/4;align-self:stretch;display:flex;align-items:center;justify-content:center;background:#78817e;border:3px solid #315a73;box-shadow:inset 0 0 0 4px #c7cdbb;color:#f3eed8;font:8px 'DotGothic16';writing-mode:vertical-rl}
 .seat{width:100%;max-width:88px;min-height:0;height:auto;aspect-ratio:1/1;justify-self:center;align-self:center;border:2px solid #62745e;border-left:5px solid #4e6955;border-right:2px solid #62745e;box-shadow:inset 0 -5px #9cb48a,1px 2px 0 #899778}.seat .avatar{width:30px;height:42px}.seat .num{font-size:8px}.seat .zone-tag{font-size:7px}.car:after{content:none!important;display:none!important}
@@ -90,7 +90,6 @@ body{background-color:#d8dfbd;background-image:linear-gradient(90deg,#cbd5b0 1px
   .car-shell{width:100%;max-width:100%;padding:2px 0 6px;overflow:hidden}
   .car{width:100%;min-width:0;min-height:0;gap:3px;padding:6px 4px}
   .cabin{flex:1 1 0;min-width:0;grid-template-columns:10px repeat(2,minmax(0,1fr)) 12px repeat(3,minmax(0,1fr)) 12px repeat(2,minmax(0,1fr));grid-template-rows:10px minmax(48px,1fr) 48px minmax(48px,1fr) 10px;column-gap:1px;padding:3px 1px}
-  .coupler-gap,
   .driver{width:clamp(32px,10vw,38px);min-width:32px;margin-left:0;border-left-width:2px;padding:6px 2px;gap:5px}
   .instrument-stack{gap:5px}
   .gauge{width:16px;height:16px;border-width:2px}
