@@ -212,3 +212,11 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
 :root{--scene-sky:#bce6ef;--scene-ground:#c5d99d}
 .scene{background:linear-gradient(var(--scene-sky) 0 25%,var(--scene-ground) 25% 34%,#f1e9d4 34%)}
 .outside,.landscape-window{background:var(--scene-sky)}
+
+
+.driver-character{display:block;flex:none;width:24px;height:34px;margin-top:1px;image-rendering:pixelated}
+.driver-character svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+@keyframes driver-bob{from{transform:translateY(0)}to{transform:translateY(1px)}}
+.car.is-running .driver-character{animation:driver-bob .65s ease-in-out infinite alternate}
+@media(max-width:640px){.driver-character{width:24px;height:34px}}
+@media(prefers-reduced-motion:reduce){.car.is-running .driver-character{animation:none}}
