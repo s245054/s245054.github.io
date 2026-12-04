@@ -222,8 +222,8 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
 /* Simple retro master controller switch */
 
 
-/* Compact charcoal master controller: slotted base, stem and square grip */
-.master-lever{position:relative;display:block;flex:none;width:20px;height:24px;margin:3px 0 0;border:1px solid #303738;border-radius:2px;background:linear-gradient(90deg,transparent 0 7px,#252b2c 7px 11px,transparent 11px 100%),linear-gradient(180deg,#687173,#444b4d);box-shadow:inset 1px 1px #899193,0 2px #303738}
-.master-lever:before{content:'';position:absolute;left:7px;bottom:2px;width:2px;height:12px;background:#b4b9b8;border-left:1px solid #e0e1db;box-shadow:1px 0 #747c7d}
-.master-lever:after{content:'';position:absolute;left:4px;top:3px;width:10px;height:5px;background:linear-gradient(180deg,#707879,#33393a);border:1px solid #252a2b;border-radius:1px;box-shadow:inset 0 1px #a3a8a6}
-@media(max-width:640px){.master-lever{width:19px;height:23px;margin-top:3px}.master-lever:before{left:7px;height:11px}.master-lever:after{left:4px;width:9px}}
+/* Horizontal master control with a raised rectangular grip */
+.master-lever{position:relative;display:block;flex:none;width:24px;height:16px;margin:3px 0 0;background:linear-gradient(180deg,transparent 0 5px,#83989a 5px 11px,transparent 11px 100%);border:0}
+.master-lever:before{content:'';position:absolute;left:0;top:7px;width:18px;height:3px;background:#506c74;border-top:1px solid #a4ada9;box-shadow:0 1px #315a73}
+.master-lever:after{content:'';position:absolute;right:1px;top:0;width:5px;height:15px;background:linear-gradient(90deg,#bd8053 0 1px,#d9d1bf 1px 4px,#bd8053 4px 5px);border:1px solid #59463a;border-radius:1px;box-shadow:inset 0 0 0 1px #ece5d3,1px 1px #384344}
+@media(max-width:640px){.master-lever{width:22px;height:16px;margin-top:3px}.master-lever:before{width:16px}.master-lever:after{right:0;width:5px}}
