@@ -21,9 +21,9 @@ const stagePassengers=[
 const basePreferenceTypes=['coupler','door_end','middle','quiet','door_end','middle','friend','friend','coupler','door_end','friend','friend','coupler','middle','quiet'];
 const preferenceCopy={
   stand_strap:['もうすぐ降りるから立っていたい','吊り革につかまりたい'],
-  near_driver:['運転席の近くがいい','前の景色を見たい！'],
-  side_north:['景色が見やすい上側の席がいい','上側の席に座りたい'],
-  side_south:['日差しを避けたいから下側の席がいい','下側の席が落ち着く']
+  near_driver:['運転席近く','前が見たい'],
+  side_north:['上側の席','北側がいい'],
+  side_south:['下側の席','南側がいい']
 };
 
 const stagePreferenceOverrides={
@@ -41,19 +41,19 @@ const stagePreferenceOverrides={
 };
 
 const stages=[
-  ['小倉駅','連結部付近か吊り革の立ち位置を探そう。','希望をすべてかなえる',2,2],
-  ['平和通駅','前の駅のお客さんが乗っているよ。空き席を見極めよう。','希望をすべてかなえる',3,3],
-  ['旦過駅','ゆうとふみは、お互いに相手の隣が希望だよ。','友だちの希望をかなえる',3,3],
-  ['香春口三萩野駅','運転席近くや連結部の座席位置を見きわめよう。','座席位置の希望をかなえる',3,3],
-  ['片野駅','ももとそうたが乗車！隣同士になれるベンチを探そう。','友だちの希望をかなえる',3,3],
-  ['城野駅','上側・下側の希望に合わせて席を決めよう。','希望をすべてかなえる',3,3],
-  ['北方駅','静かに一人で座りたい人のために隣を空けよう。','ひとり席を確保',4,4],
-  ['競馬場前駅','ゆうとふみが再び乗車！立っていたい人は吊り革へ。','希望をすべてかなえる',4,4],
-  ['守恒駅','複合条件が登場！「運転席近く＋下側」の席を探そう。','複合条件をクリア',3,3],
-  ['徳力公団前駅','もも・そうたペアと、運転席近く＋上側の席を確保しよう。','希望をすべてかなえる',4,4],
-  ['徳力嵐山口駅','運転席近くの吊り革や上側真ん中などピンポイント指定！','希望をすべてかなえる',4,4],
-  ['志井駅','前の駅のお客さんの位置を避けつつ、ペア席を確保しよう。','友だち同士で隣席に',4,4],
-  ['企救丘駅','終点まであと少し！全員の希望を100%かなえよう。','満足度 100%達成',4,4]
+  ['小倉駅','連結部か吊り革に注目。','希望をすべてかなえる',2,2],
+  ['平和通駅','乗車中の人に注意。','希望をすべてかなえる',3,3],
+  ['旦過駅','ゆう・ふみを隣同士に。','友だちの希望をかなえる',3,3],
+  ['香春口三萩野駅','運転席側・連結部に注目。','座席位置の希望をかなえる',3,3],
+  ['片野駅','もも・そうたを隣同士に。','友だちの希望をかなえる',3,3],
+  ['城野駅','上側・下側の希望を確認。','希望をすべてかなえる',3,3],
+  ['北方駅','一人で静かに座れる席へ。','ひとり席を確保',4,4],
+  ['競馬場前駅','ペアと吊り革の希望を確認。','希望をすべてかなえる',4,4],
+  ['守恒駅','運転席近く＋下側。','複合条件をクリア',3,3],
+  ['徳力公団前駅','ペアと上側席を確認。','希望をすべてかなえる',4,4],
+  ['徳力嵐山口駅','運転席近く・上側・吊り革。','希望をすべてかなえる',4,4],
+  ['志井駅','乗車中の人を避けてペア席へ。','友だち同士で隣席に',4,4],
+  ['企救丘駅','全員の希望をかなえて終点へ。','満足度 100%達成',4,4]
 ];
 
 let stage=0,total=0,assigned={},lockedAssigned={},selected=null,tutorialDismissed=false,tutorialCurrentStep=null,tutorialCurrentTarget=null,isTraveling=false;
@@ -63,9 +63,9 @@ const slotData=[...Array.from({length:14},(_,id)=>({id,type:'seat',side:id<7?'no
 const slotById=Object.fromEntries(slotData.map(slot=>[slot.id,slot]));
 
 function singlePrefText(type,id){
-  if(type==='friend')return `友だちの${names[friendOf[id]]}さんのとなりがいい`;
+  if(type==='friend')return `${names[friendOf[id]]}さんの隣`;
   if(preferenceCopy[type])return preferenceCopy[type][id%preferenceCopy[type].length];
-  return {coupler:'連結部に近い席がいい',door_end:'ドア横の端席がいい',middle:'真ん中の席がいい',quiet:'静かに一人で座りたい'}[type];
+  return {coupler:'連結部側',door_end:'ドア横',middle:'ベンチ中央',quiet:'一人で静かに'}[type];
 }
 
 function preferenceFor(id){
@@ -386,21 +386,20 @@ function drawStationView(){
 
 
 function render(){
-  const [title,desc,goal]=stages[stage];
+  const [title,desc]=stages[stage];
   const ids=passengerIds();
   const count=ids.length;
   document.getElementById('stageLabel').textContent=`STAGE ${stage+1} / 13`;
   document.getElementById('stageTitle').textContent=title;
   document.getElementById('stageDesc').textContent=desc;
   const nextStage=stages[stage+1];
-  document.getElementById('nextStation').textContent=nextStage?`次は：${nextStage[0]}`:'終点です（企救丘駅）';
+  document.getElementById('nextStation').textContent=nextStage?`次：${nextStage[0]}`:'終点';
   drawStationView();
-  document.getElementById('goal').textContent='目標：'+goal;
   document.getElementById('totalScore').textContent=total;
   document.getElementById('progress').innerHTML=stages.map((_,i)=>`<i class="pip ${i<stage?'done':''}"></i>`).join('');
 
   const grid=document.getElementById('seatGrid');
-  grid.innerHTML='<div class="window-strip" style="grid-column:2/4;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:5/8;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:9/11;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:2/4;grid-row:5" aria-label="窓"></div><div class="window-strip" style="grid-column:5/8;grid-row:5" aria-label="窓"></div><div class="window-strip" style="grid-column:9/11;grid-row:5" aria-label="窓"></div><div class="aisle-row" style="grid-column:1/11;grid-row:3"><span class="aisle-label">中央通路</span><div class="strap-spots" id="strapSpots"></div></div><div class="coupler-gap" style="grid-column:1;grid-row:1/6" title="連結部">連結部</div>';
+  grid.innerHTML='<div class="window-strip" style="grid-column:2/4;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:5/8;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:9/11;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:2/4;grid-row:5" aria-label="窓"></div><div class="window-strip" style="grid-column:5/8;grid-row:5" aria-label="窓"></div><div class="window-strip" style="grid-column:9/11;grid-row:5" aria-label="窓"></div><div class="aisle-row" style="grid-column:1/11;grid-row:3"><div class="strap-spots" id="strapSpots"></div></div><div class="coupler-gap" style="grid-column:1;grid-row:1/6" title="連結部">連結部</div>';
   const seatColumns=[2,3,5,6,7,9,10];
 
   for(const slot of slotData.filter(s=>s.type==='seat')){
@@ -409,11 +408,11 @@ function render(){
     let currentWho=Object.keys(assigned).find(k=>assigned[k]===i);
     let who=lockedWho!==undefined?lockedWho:currentWho;
     let isLocked=lockedWho!==undefined;
-    let bank=Math.floor(i/7),pos=i%7,zone=pos===0?'連結':pos===6?'壁':pos===3?'中':'端';
+    let bank=Math.floor(i/7),pos=i%7;
     el.className='seat '+(bank===0?'top-bank':'bottom-bank')+(pos===0?' coupler-seat':pos===6?' wall-seat':pos===3?' middle-seat':' door-end-seat')+([0,2,5].includes(pos)?' group-start':'')+([1,4,6].includes(pos)?' group-end':'')+(who!==undefined?' occupied':'')+(isLocked?' locked':'')+(selected!==null&&assigned[selected]===i?' selected':'');
     el.style.gridColumn=String(seatColumns[pos]);
     el.style.gridRow=String(bank===0?2:4);
-    el.innerHTML=`${who!==undefined?`<span class="avatar">${portrait(Number(who))}</span>`:''}<span class="zone-tag">${isLocked?'乗車中':zone}</span><span class="num">${i+1}</span>`;
+    el.innerHTML=`${who!==undefined?`<span class="avatar">${portrait(Number(who))}</span>`:''}<span class="num">${i+1}</span>`;
     el.onclick=()=>seatClick(i);
     grid.appendChild(el);
   }
@@ -448,23 +447,23 @@ function render(){
   document.querySelectorAll('.person').forEach(p=>p.onclick=()=>{let id=Number(p.dataset.id);selected=selected===id?null:id;render()});
   document.getElementById('next').disabled=Object.keys(assigned).length<count;
   const lockedCount=Object.keys(lockedAssigned).length;
-  document.getElementById('toast').textContent=Object.keys(assigned).length===count?'全員そろったよ！「採点する」を押してね。':(lockedCount>0?`前の駅から ${lockedCount}人 が乗車中だよ（次の駅で降ります）`:'');
+  document.getElementById('toast').textContent=Object.keys(assigned).length===count?'配置OK！採点しよう':(lockedCount>0?`乗車中 ${lockedCount}人`:'');
   updateTutorial();
 }
 
 function seatClick(i){
   let isLocked=Object.values(lockedAssigned).includes(i);
   if(isLocked){
-    document.getElementById('toast').textContent='前の駅から乗っているお客さんがいるよ（次の駅で降ります）。';
+    document.getElementById('toast').textContent='乗車中のお客さんがいるよ。';
     return;
   }
   if(selected===null){
-    document.getElementById('toast').textContent='先に乗客さんを選んでね。';
+    document.getElementById('toast').textContent='乗客を選んでね。';
     return;
   }
   let occupant=Object.keys(assigned).find(k=>assigned[k]===i);
   if(occupant!==undefined&&Number(occupant)!==selected){
-    document.getElementById('toast').textContent='その席にはもう乗客さんがいるよ。';
+    document.getElementById('toast').textContent='使用中の席だよ。';
     return;
   }
   if(assigned[selected]===i){delete assigned[selected]}else{assigned[selected]=i}
@@ -499,8 +498,8 @@ function score(){
   let points=Math.round(100*satisfied/ids.length);total+=points;let isFinal=stage===stages.length-1;
   document.getElementById('resultStars').textContent=points===100?'★★★':points>=60?'★★☆':'★☆☆';
   document.getElementById('resultTitle').textContent=isFinal?'13駅を完走！':points===100?'100%達成！完璧な案内！':points>=60?'いい感じの旅！':'次はもっといい旅に';
-  document.getElementById('resultText').innerHTML=isFinal?`全13ステージおつかれさま！<br>最終ステージの満足度は <b>${points}%</b>。<br>合計ポイント<br><strong class="final-score">${total} / ${stages.length*100} pt</strong><br>モノレールの旅を楽しんでくれてありがとう。`:`今回の満足度は <b>${points}%</b>！<br>乗客さんの希望を ${satisfied} / ${ids.length} 人かなえたよ。<br>（今回乗ったお客さんは次の駅まで乗っています）`;
-  if(stage===0){document.getElementById('resultText').innerHTML+='<span class="carryover-note">※配置した乗客は次の駅までそのまま乗り続けます</span>';}
+  document.getElementById('resultText').innerHTML=isFinal?`13駅完走！<br>満足度 <b>${points}%</b><br>合計 <strong class="final-score">${total} / ${stages.length*100} pt</strong>`:`満足度 <b>${points}%</b><br>希望達成 ${satisfied} / ${ids.length}人`;
+  if(stage===0){document.getElementById('resultText').innerHTML+='<span class="carryover-note">配置した人は次の駅まで乗車</span>';}
   document.getElementById('resultFeedback').innerHTML=outcomes.map(({id,pref,met})=>`<div class="feedback-row ${met?'feedback-ok':'feedback-miss'}"><b>${met?'✓ 達成':'・未達'} ${names[id]}</b>：${pref.text}</div>`).join('');
   document.getElementById('resultIcon').textContent=isFinal?'🎉🚝':points===100?'🌟🚝':'🚝';
   document.getElementById('resultNext').textContent=isFinal?'もう一度遊ぶ ↺':'つぎの駅へ →';
@@ -556,5 +555,5 @@ document.getElementById('resultNext').onclick=()=>{
   startJourney();
 };
 
-document.getElementById('sound').onclick=e=>{e.currentTarget.textContent=e.currentTarget.textContent.includes('運行中')?'♪ しずかな車内':'♪ モノレール運行中'};
+document.getElementById('sound').onclick=e=>{e.currentTarget.textContent=e.currentTarget.textContent.includes('ON')?'♪ 音 OFF':'♪ 音 ON'};
 render();
