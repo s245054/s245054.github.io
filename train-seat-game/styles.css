@@ -220,5 +220,10 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
 
 
 /* Simple retro master controller switch */
-.controller-lever{display:block;flex:none;width:22px;height:5px;margin:5px 0 0;background:linear-gradient(180deg,#c3b68f 0%,#8a8068 100%);border:1px solid #4c605d;border-radius:2px;box-shadow:0 2px 0 #65736b}
-@media(max-width:640px){.controller-lever{width:22px;height:5px;margin-top:4px}}
+
+
+/* Compact L-shaped master controller in the original retro palette */
+.master-lever{position:relative;display:block;flex:none;width:18px;height:22px;margin:2px 0 0;border-bottom:3px solid #83989a;box-shadow:0 1px #315a73}
+.master-lever:before{content:'';position:absolute;left:3px;bottom:1px;width:3px;height:15px;background:#506c74;border-right:1px solid #e6e3ce}
+.master-lever:after{content:'';position:absolute;left:3px;top:1px;width:13px;height:4px;background:#bd8053;border:1px solid #684e3d;border-radius:1px;box-shadow:inset 0 1px #e7bb8c}
+@media(max-width:640px){.master-lever{width:18px;height:21px;margin-top:2px}.master-lever:before{height:14px}}
