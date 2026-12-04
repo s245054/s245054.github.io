@@ -283,3 +283,9 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .station-board small{font-size:7px}.station-board b{font-size:10px}
   .tutorial-bubble p{font-size:14px}
 }
+
+
+/* Keep reset on the left and scoring action on the right */
+.bottom{justify-content:flex-end}
+.buttons{width:100%;justify-content:space-between}
+@media(max-width:640px){.bottom{align-items:center}.buttons{display:flex;justify-content:space-between;width:100%}}
