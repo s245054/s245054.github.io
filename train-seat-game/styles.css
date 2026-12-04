@@ -236,3 +236,50 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
 .gauge:nth-child(2){--needle-angle:90deg}
 .gauge:nth-child(3){--needle-angle:240deg}
 @media(max-width:640px){.gauge{--needle-length:5px}.gauge:after{left:calc(50% - 1.5px);top:calc(50% - 1.5px);width:3px;height:3px}}
+
+
+/* Clear, short game copy */
+.stage-pill{font-size:15px}
+.score{font-size:16px;color:#263e36}
+.mission{padding:12px 14px;gap:10px}
+.mission strong{font-size:20px;color:#263e36}
+.mission small{font-size:15px;line-height:1.45;color:#344c40;font-weight:700}
+.next-station{font-size:12px;color:#344c40;padding:4px 7px}
+.people-title{font-size:19px;color:#263e36;margin:16px 0 8px}
+.person{min-width:160px}
+.pname{font-size:16px;color:#263e36}
+.wish{font-size:13px;line-height:1.5;color:#38483d;overflow-wrap:anywhere}
+.seat .num{font-size:10px;color:#253b33}
+.car-door{font-size:9px;color:#233d43}
+.sound{font-size:13px;color:#263e36;padding:7px 10px}
+.btn{font-size:15px;color:#263e36}
+.next{color:#fff8df}
+.toast{font-size:14px;color:#315a3d}
+.feedback-list{font-size:13px;color:#293b33;line-height:1.55}
+.card p{font-size:16px;color:#33463d}
+.station-board small{font-size:9px}.station-board b{font-size:13px}
+.tutorial-bubble p{font-size:16px;line-height:1.5}
+@media(max-width:640px){
+  .hero h1{font-size:25px;line-height:1.4;letter-spacing:0}
+  .stage-pill{font-size:13px}
+  .score{font-size:14px}
+  .mission{padding:9px;gap:6px;margin-bottom:10px}
+  .mission strong{font-size:17px;line-height:1.4}
+  .mission small{font-size:13px;line-height:1.45}
+  .next-station{font-size:10px;padding:3px 5px}
+  .people-title{font-size:16px;margin:11px 0 6px}
+  .person{min-width:0;padding:7px 7px}
+  .person-head{gap:6px}
+  .face{width:32px;height:36px}
+  .pname{font-size:14px}
+  .wish{font-size:12px;line-height:1.4;margin-top:4px}
+  .seat .num{font-size:9px}
+  .car-door{font-size:8px}
+  .sound{font-size:12px;padding:6px 8px}
+  .btn{font-size:14px;min-height:44px}
+  .toast{font-size:12px}
+  .feedback-list{font-size:12px}
+  .card p{font-size:15px;line-height:1.55}
+  .station-board small{font-size:7px}.station-board b{font-size:10px}
+  .tutorial-bubble p{font-size:14px}
+}
