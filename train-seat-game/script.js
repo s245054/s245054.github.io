@@ -21,9 +21,9 @@ const stagePassengers=[
 const basePreferenceTypes=['coupler','door_end','middle','quiet','door_end','middle','friend','friend','coupler','door_end','friend','friend','coupler','middle','quiet'];
 const preferenceCopy={
   stand_strap:['もうすぐ降りるから立っていたい','吊り革につかまりたい'],
-  near_driver:['運転席近く','前が見たい'],
-  side_north:['上側の席','北側がいい'],
-  side_south:['下側の席','南側がいい']
+  near_driver:['運転席の近くがいい','前の景色を見たい！'],
+  side_north:['景色が見やすい上側の席がいい','上側の席に座りたい'],
+  side_south:['日差しを避けたいから下側の席がいい','下側の席が落ち着く']
 };
 
 const stagePreferenceOverrides={
@@ -63,9 +63,9 @@ const slotData=[...Array.from({length:14},(_,id)=>({id,type:'seat',side:id<7?'no
 const slotById=Object.fromEntries(slotData.map(slot=>[slot.id,slot]));
 
 function singlePrefText(type,id){
-  if(type==='friend')return `${names[friendOf[id]]}さんの隣`;
+  if(type==='friend')return `友だちの${names[friendOf[id]]}さんのとなりがいい`;
   if(preferenceCopy[type])return preferenceCopy[type][id%preferenceCopy[type].length];
-  return {coupler:'連結部側',door_end:'ドア横',middle:'ベンチ中央',quiet:'一人で静かに'}[type];
+  return {coupler:'連結部に近い席がいい',door_end:'ドア横の端席がいい',middle:'真ん中の席がいい',quiet:'静かに一人で座りたい'}[type];
 }
 
 function preferenceFor(id){
@@ -555,5 +555,4 @@ document.getElementById('resultNext').onclick=()=>{
   startJourney();
 };
 
-document.getElementById('sound').onclick=e=>{e.currentTarget.textContent=e.currentTarget.textContent.includes('ON')?'♪ 音 OFF':'♪ 音 ON'};
 render();
