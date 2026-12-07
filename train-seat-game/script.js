@@ -555,4 +555,23 @@ document.getElementById('resultNext').onclick=()=>{
   startJourney();
 };
 
+function openHowto(firstVisit=false){
+  const overlay=document.getElementById('howtoOverlay');
+  document.getElementById('howtoStart').textContent=firstVisit?'ゲームを始める':'ゲームに戻る';
+  overlay.hidden=false;
+}
+function closeHowto(){
+  document.getElementById('howtoOverlay').hidden=true;
+  try{localStorage.setItem('monorailSeatHowtoSeen','yes')}catch(_){}
+  updateTutorial();
+}
+document.getElementById('howtoTrigger').onclick=()=>openHowto(false);
+document.getElementById('howtoClose').onclick=closeHowto;
+document.getElementById('howtoStart').onclick=closeHowto;
+
 render();
+try{
+  if(localStorage.getItem('monorailSeatHowtoSeen')!=='yes')openHowto(true);
+}catch(_){
+  openHowto(true);
+}
