@@ -312,3 +312,63 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .howto-item p{font-size:15px;line-height:1.5}
   .howto-start{min-height:46px;margin-top:10px;font-size:15px}
 }
+
+
+/* Large illustrated tutorial */
+.howto-card{width:min(1100px,100%);padding:30px;box-shadow:10px 10px 0 #17251c99;animation:howtoEnter .24s ease-out}
+.howto-heading{text-align:center;margin:0 42px 20px}
+.howto-heading .howto-kicker{font-size:14px;padding:5px 11px}
+.howto-heading h2{margin:2px 0 5px;font-size:clamp(25px,3vw,36px)}
+.howto-heading p{margin:0;color:#43584a;font-size:17px}
+.howto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.howto-item{display:flex;flex-direction:column;gap:10px;min-width:0;margin:0;padding:12px;background:#fff9e8;border:2px solid #61745c;box-shadow:4px 4px 0 #c2b58c}
+.howto-graphic{height:158px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#e5efdc;border:2px solid #a5b690}
+.howto-graphic svg{display:block;width:100%;height:100%;padding:8px}
+.howto-item h3{margin:0;color:#31523f;font-size:19px;line-height:1.4}
+.howto-item p{margin:0;color:#293b32;font:16px/1.6 'Zen Maru Gothic','DotGothic16',sans-serif}
+.howto-flow{gap:6px;padding:10px}
+.flow-step{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:9px;text-align:center;color:#30483c;font:700 13px 'DotGothic16',monospace}
+.flow-seat,.flow-score,.flow-station{display:grid;place-items:center;width:54px;height:54px;border:3px solid #3b5048;background:#cf8176;color:#fff8df;font-size:25px;box-shadow:3px 3px 0 #a59b76}
+.flow-score{background:#f0d684;color:#755a2a}.flow-station{background:#8bac75}
+.flow-arrow{color:#c87442;font-size:25px;font-weight:900;animation:howtoArrow 1s ease-in-out infinite alternate}
+.howto-tap{gap:11px;padding:14px}
+.mini-passenger,.mini-targets{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#30483c;font:700 13px 'DotGothic16',monospace}
+.mini-face{display:grid;place-items:center;width:53px;height:60px;border:3px solid #3b5048;background:#f0c99e;color:#34463d;font-size:30px;box-shadow:4px 4px 0 #a59b76}
+.tap-arrow{color:#c87442;font-size:28px;font-weight:900;animation:howtoArrow 1s ease-in-out infinite alternate}
+.mini-targets{flex-direction:row;gap:6px}
+.mini-seat,.mini-strap{display:grid;place-items:center;min-width:58px;height:53px;padding:4px;border:3px solid #536b5b;background:#cf8176;color:#fff8df;font-size:13px;box-shadow:3px 3px 0 #a59b76}
+.mini-strap{background:#e7e1c8;color:#3b5048;border-style:dashed}
+.tap-ripple{position:absolute;right:13%;bottom:13%;width:26px;height:26px;border:3px solid #c87442;border-radius:50%;animation:howtoTap 1.3s ease-out infinite}
+.howto-person{transform-box:fill-box;transform-origin:center bottom;animation:howtoBob 1.5s ease-in-out infinite}
+.howto-start{position:sticky;bottom:0;max-width:420px;margin:20px auto 0;padding:12px 20px;font-size:17px}
+@keyframes howtoEnter{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes howtoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes howtoArrow{from{transform:translateX(-2px);opacity:.65}to{transform:translateX(3px);opacity:1}}
+@keyframes howtoTap{0%{transform:scale(.45);opacity:0}35%{opacity:.8}100%{transform:scale(1.45);opacity:0}}
+@media(max-width:800px){.howto-overlay{padding:10px}.howto-card{padding:22px}.howto-grid{gap:11px}.howto-graphic{height:138px}.flow-seat,.flow-score,.flow-station{width:45px;height:45px}.flow-step{font-size:11px}}
+@media(max-width:640px){
+  .howto-overlay{padding:8px}
+  .howto-card{width:100%;max-height:calc(100vh - 16px);padding:18px 14px}
+  .howto-heading{margin:0 34px 12px}
+  .howto-heading .howto-kicker{font-size:12px;padding:4px 8px}
+  .howto-heading h2{font-size:24px}
+  .howto-heading p{font-size:14px}
+  .howto-grid{grid-template-columns:1fr;gap:10px}
+  .howto-item{display:grid;grid-template-columns:minmax(100px,34%) 1fr;grid-template-rows:auto 1fr;column-gap:12px;row-gap:5px;padding:9px}
+  .howto-graphic{grid-row:1/3;height:116px}
+  .howto-item h3{align-self:end;font-size:16px}
+  .howto-item p{align-self:start;font-size:14px;line-height:1.45}
+  .howto-flow{gap:3px;padding:5px}
+  .flow-step{font-size:9px;gap:6px}
+  .flow-seat,.flow-score,.flow-station{width:36px;height:36px;font-size:18px}
+  .flow-arrow{font-size:18px}
+  .howto-tap{gap:5px;padding:5px}
+  .mini-face{width:42px;height:48px;font-size:24px}
+  .mini-passenger,.mini-targets{font-size:10px;gap:4px}
+  .mini-targets{flex-direction:column}
+  .mini-seat,.mini-strap{min-width:45px;height:34px;font-size:10px}
+  .tap-arrow{font-size:21px}
+  .tap-ripple{width:18px;height:18px}
+  .howto-start{max-width:none;min-height:48px;margin-top:12px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.howto-card,.howto-person,.flow-arrow,.tap-arrow,.tap-ripple{animation:none}}
