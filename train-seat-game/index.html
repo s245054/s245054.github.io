@@ -19,11 +19,55 @@
 <div class="result" id="result"><div class="card"><div id="resultIcon" style="font-size:40px">🚝</div><h2 id="resultTitle">いい旅でした！</h2><div class="stars" id="resultStars"></div><p id="resultText"></p><div id="resultFeedback" class="feedback-list"></div><button class="btn next" id="resultNext">つぎの駅へ →</button></div></div><div class="howto-overlay" id="howtoOverlay" hidden>
   <section class="howto-card" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
     <button class="howto-close" id="howtoClose" type="button" aria-label="閉じる">×</button>
-    <span class="howto-kicker">はじめてガイド</span>
-    <h2 id="howtoTitle">遊び方</h2>
-    <article class="howto-item"><h3>① どんなゲーム？</h3><p>北九州モノレールのお客さんを、席や吊り革へ案内するゲームです。</p></article>
-    <article class="howto-item"><h3>② クリアの条件</h3><p>駅の目標に合わせて配置。「採点する」で結果を見て、次の駅へ進もう。</p></article>
-    <article class="howto-item"><h3>③ 操作方法</h3><p>乗客を選んでから席か吊り革をタップ。「やりなおす」で配置をやり直せます。</p></article>
+    <header class="howto-heading">
+      <span class="howto-kicker">はじめてガイド</span>
+      <h2 id="howtoTitle">3つのポイントでわかる遊び方</h2>
+      <p>席をえらんで、13駅の旅へ出発！</p>
+    </header>
+    <div class="howto-grid">
+      <article class="howto-item">
+        <div class="howto-graphic">
+          <svg viewBox="0 0 260 118" role="img" aria-label="モノレールの車内と座席、吊り革">
+            <rect x="10" y="12" width="240" height="92" rx="13" fill="#d7edf0" stroke="#3b5048" stroke-width="4"/>
+            <rect x="19" y="20" width="222" height="22" fill="#8acbd1" stroke="#4c7880" stroke-width="3"/>
+            <path d="M18 49H242" stroke="#71846f" stroke-width="3"/>
+            <rect x="22" y="69" width="74" height="24" fill="#cf8176" stroke="#536b5b" stroke-width="3"/>
+            <rect x="164" y="69" width="74" height="24" fill="#78b7bb" stroke="#536b5b" stroke-width="3"/>
+            <g class="howto-person">
+              <rect x="111" y="57" width="23" height="23" fill="#f0c99e" stroke="#263c35" stroke-width="3"/>
+              <rect x="106" y="80" width="33" height="18" fill="#416c83" stroke="#263c35" stroke-width="3"/>
+              <rect x="115" y="65" width="3" height="3" fill="#263c35"/><rect x="127" y="65" width="3" height="3" fill="#263c35"/>
+            </g>
+            <path d="M151 19V48" stroke="#53645e" stroke-width="3"/>
+            <path d="M144 45H158V54Q158 61 151 61Q144 61 144 54Z" fill="#fff5d9" stroke="#bd9a3e" stroke-width="3"/>
+            <path d="M20 101H240" stroke="#526a54" stroke-width="4"/>
+          </svg>
+        </div>
+        <h3>① どんなゲーム？</h3>
+        <p>お客さんを席や吊り革へ案内する、モノレールの席えらびゲーム。</p>
+      </article>
+      <article class="howto-item">
+        <div class="howto-graphic howto-flow">
+          <div class="flow-step"><span class="flow-seat">席</span><b>目標に配置</b></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step"><span class="flow-score">★</span><b>採点する</b></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step"><span class="flow-station">駅</span><b>次の駅へ</b></div>
+        </div>
+        <h3>② クリアの条件</h3>
+        <p>駅の目標に合わせて配置。「採点する」で結果を見て、次の駅へ進もう。</p>
+      </article>
+      <article class="howto-item">
+        <div class="howto-graphic howto-tap">
+          <div class="mini-passenger"><span class="mini-face">☺</span><b>乗客</b></div>
+          <span class="tap-arrow" aria-hidden="true">→</span>
+          <div class="mini-targets"><span class="mini-seat">席</span><span class="mini-strap">吊り革</span></div>
+          <span class="tap-ripple" aria-hidden="true"></span>
+        </div>
+        <h3>③ 操作方法</h3>
+        <p>乗客を選び、席か吊り革をタップ。「やりなおす」で配置をやり直せます。</p>
+      </article>
+    </div>
     <button class="btn next howto-start" id="howtoStart" type="button">ゲームを始める</button>
   </section>
 </div>
