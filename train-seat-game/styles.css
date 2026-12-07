@@ -444,3 +444,48 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
 
 .howto-heading h2 br{display:block}
 .howto-heading h2:after{content:none;display:none}
+
+
+/* Two-page purpose and operation guide */
+.howto-page[hidden]{display:none!important}
+.howto-heading{margin-bottom:14px}
+.howto-heading .howto-kicker{display:inline-block;margin-bottom:5px;padding:4px 10px;background:#d6e2b9;color:#3b5048;font-size:14px}
+.howto-heading h2{font-size:clamp(34px,4vw,46px);line-height:1.2}
+.howto-heading h2 br{display:none}
+.howto-heading h2:after{content:none;display:none}
+.howto-heading p{display:block;margin:3px 0 0;font-size:22px;font-weight:900;color:#5a5039}
+.howto-purpose-graphic{height:210px;margin:14px 0 12px;padding:18px 28px;display:flex;align-items:center;justify-content:center;gap:20px;overflow:hidden;background:#f0e4bf}
+.purpose-passenger{display:flex;flex-direction:column;align-items:center;gap:2px;color:#3d5044;font:700 13px 'DotGothic16',monospace;white-space:nowrap}
+.purpose-passenger img,.purpose-second-passenger{width:52px;height:68px;object-fit:contain;image-rendering:pixelated}
+.purpose-arrow{color:#c7ac84;font-size:46px;font-weight:900;animation:howtoArrow 1s ease-in-out infinite alternate}
+.purpose-train{position:relative;width:min(370px,42vw);height:112px;padding:13px 17px 17px;background:#f6f2df;border:5px solid #506b59;box-shadow:inset 0 -13px #b4c3a4,0 7px 0 #75836c;animation:trainBob 2s ease-in-out infinite}
+.purpose-train-windows{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.purpose-train-windows i{height:39px;background:#8bc7ca;border:4px solid #627b70}
+.purpose-train-seats{position:absolute;left:22px;right:22px;bottom:8px;height:28px;display:flex;gap:9px;align-items:flex-end}.purpose-train-seats i{height:24px;flex:1;background:#cf8176;border:3px solid #665c52;border-bottom-width:6px}.purpose-train-seats i:nth-child(2){background:#78b7bb}.purpose-train-seats b{position:absolute;left:50%;bottom:27px;height:23px;border-left:3px solid #53645e}.purpose-train-seats b:after{content:'';position:absolute;left:-9px;bottom:-8px;width:15px;height:12px;border:3px solid #bd9a3e;border-radius:7px 7px 3px 3px;background:#fff5d9}
+.purpose-wheel{position:absolute;bottom:-18px;width:25px;height:10px;background:#5b6561;border:2px solid #333f3a}.wheel-left{left:55px}.wheel-right{right:55px}
+.purpose-star{color:#f0c84e;font-size:58px;line-height:1;text-shadow:3px 3px #a87935;animation:starPop 1.5s ease-in-out infinite}
+.purpose-second-passenger{width:44px;height:60px}
+.howto-purpose-copy{margin:8px 8px 18px;color:#161916;font:800 clamp(21px,2.6vw,29px)/1.45 'Zen Maru Gothic','DotGothic16',sans-serif}
+.howto-purpose-copy b{display:block}
+.howto-actions{margin-top:14px}
+@keyframes trainBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes starPop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(max-width:800px){.howto-purpose-graphic{height:190px;gap:12px}.purpose-train{height:100px;width:42vw}.purpose-train-windows i{height:32px}.purpose-star{font-size:48px}.purpose-passenger img{width:44px;height:58px}}
+@media(max-width:640px){
+  .howto-card{padding:18px 14px}
+  .howto-heading{margin:0 22px 8px}
+  .howto-heading h2{font-size:29px}
+  .howto-heading p{font-size:19px}
+  .howto-purpose-graphic{height:152px;margin:8px 0;padding:8px 6px;gap:5px}
+  .purpose-passenger{font-size:9px;white-space:normal;text-align:center}
+  .purpose-passenger img{width:34px;height:45px}
+  .purpose-arrow{font-size:25px}
+  .purpose-train{width:40vw;height:70px;padding:8px 8px 12px;border-width:3px;box-shadow:inset 0 -9px #b4c3a4,0 5px 0 #75836c}
+  .purpose-train-windows{gap:4px}.purpose-train-windows i{height:22px;border-width:2px}
+  .purpose-train-seats{left:10px;right:10px;bottom:5px;height:19px;gap:4px}.purpose-train-seats i{height:16px;border-width:2px;border-bottom-width:4px}.purpose-train-seats b{bottom:17px;height:15px}.purpose-train-seats b:after{left:-6px;bottom:-6px;width:10px;height:8px;border-width:2px}
+  .purpose-wheel{bottom:-13px;width:17px;height:7px}.wheel-left{left:28px}.wheel-right{right:28px}
+  .purpose-star{font-size:30px;text-shadow:2px 2px #a87935}
+  .purpose-second-passenger{width:28px;height:42px}
+  .howto-purpose-copy{margin:8px 2px 12px;font-size:19px;line-height:1.4}
+  .howto-actions{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.purpose-train,.purpose-star{animation:none}}
