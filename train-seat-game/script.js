@@ -558,18 +558,13 @@ document.getElementById('resultNext').onclick=()=>{
 function openHowto(){
   document.getElementById('howtoOverlay').hidden=false;
 }
-function markHowtoSeen(){
-  try{localStorage.setItem('monorailSeatHowtoSeenV2','yes')}catch(_){}
-}
 function closeHowto(){
   document.getElementById('howtoOverlay').hidden=true;
-  markHowtoSeen();
   if(stage===0)tutorialDismissed=true;
   updateTutorial();
 }
 function continueHowto(){
   document.getElementById('howtoOverlay').hidden=true;
-  markHowtoSeen();
   if(stage===0){
     tutorialDismissed=false;
     tutorialCurrentStep=null;
@@ -582,8 +577,4 @@ document.getElementById('howtoClose').onclick=closeHowto;
 document.getElementById('howtoStart').onclick=continueHowto;
 
 render();
-try{
-  if(localStorage.getItem('monorailSeatHowtoSeenV2')!=='yes')openHowto(true);
-}catch(_){
-  openHowto(true);
-}
+openHowto();
