@@ -20,41 +20,64 @@
   <section class="howto-card" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
     <header class="howto-heading">
       <span class="howto-kicker">はじめてガイド</span>
-      <h2 id="howtoTitle">遊び方<br>チュートリアル</h2>
+      <h2 id="howtoTitle">遊び方（1 / 2）</h2>
+      <p id="howtoSubtitle">目的</p>
     </header>
-    <div class="howto-grid">
-      <article class="howto-item">
-        <h3>1. 乗車</h3>
-        <div class="howto-graphic howto-ride">
-          <div class="demo-train" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-          <span class="demo-arrow" aria-hidden="true">←</span>
-          <img class="demo-person" src="assets/dot-illust/character_gakusei_man_blazer_01_black.png" alt="乗客のドット絵">
+    <div class="howto-page" id="howtoPurposePage">
+      <div class="howto-purpose-graphic">
+        <div class="purpose-passenger">
+          <img src="assets/dot-illust/character_gakusei_man_blazer_01_black.png" alt="乗客のドット絵">
+          <span>希望に合わせて</span>
         </div>
-        <p>乗客をモノレールに案内しよう。</p>
-      </article>
-      <article class="howto-item">
-        <h3>2. 席を選ぶ</h3>
-        <div class="howto-graphic howto-choose">
-          <img class="demo-person" src="assets/dot-illust/character_gakusei_woman_blazer_01_black.png" alt="乗客のドット絵">
-          <span class="demo-arrow" aria-hidden="true">→</span>
-          <div class="demo-targets"><span class="demo-seat">席</span><span class="demo-strap"><i></i>吊り革</span></div>
-          <span class="demo-tap" aria-hidden="true"></span>
+        <span class="purpose-arrow" aria-hidden="true">⇄</span>
+        <div class="purpose-train">
+          <div class="purpose-train-windows"><i></i><i></i><i></i></div>
+          <div class="purpose-train-seats"><i></i><i></i><b></b></div>
+          <span class="purpose-wheel wheel-left"></span><span class="purpose-wheel wheel-right"></span>
         </div>
-        <p>乗客をタップして選び、席か吊り革をタップ。</p>
-      </article>
-      <article class="howto-item">
-        <h3>3. 目標達成</h3>
-        <div class="howto-graphic howto-score">
-          <span class="demo-star" aria-hidden="true">★</span>
-          <span class="demo-check" aria-hidden="true">✓</span>
-          <span class="demo-score-button">採点する →</span>
-        </div>
-        <p>駅の目標を満たしたら採点。次の駅へ進もう。</p>
-      </article>
+        <span class="purpose-star" aria-hidden="true">★</span>
+        <img class="purpose-second-passenger" src="assets/dot-illust/character_gakusei_woman_blazer_01_black.png" alt="">
+      </div>
+      <p class="howto-purpose-copy"><b>このゲームの目標：</b><strong>乗客の希望に合わせて、席や吊り革に案内しよう！</strong></p>
+      <div class="howto-actions">
+        <button class="btn reset" id="howtoClose" type="button">閉じる</button>
+        <button class="btn next" id="howtoNext" type="button">次へ（操作方法） →</button>
+      </div>
     </div>
-    <div class="howto-actions">
-      <button class="btn reset" id="howtoClose" type="button">閉じる</button>
-      <button class="btn next" id="howtoStart" type="button">次へ</button>
+    <div class="howto-page" id="howtoOperationPage" hidden>
+      <div class="howto-grid">
+        <article class="howto-item">
+          <h3>1. 乗客をえらぶ</h3>
+          <div class="howto-graphic howto-select">
+            <div class="mini-passenger-card"><img src="assets/dot-illust/character_gakusei_man_blazer_01_black.png" alt="乗客"><span>乗客の希望</span></div>
+            <span class="demo-tap" aria-hidden="true"></span>
+          </div>
+          <p>乗車させたい乗客をタップして選びます。</p>
+        </article>
+        <article class="howto-item">
+          <h3>2. 席か吊り革をタップ</h3>
+          <div class="howto-graphic howto-choose">
+            <img class="demo-person" src="assets/dot-illust/character_gakusei_woman_blazer_01_black.png" alt="乗客">
+            <span class="demo-arrow" aria-hidden="true">→</span>
+            <div class="demo-targets"><span class="demo-seat">席</span><span class="demo-strap"><i></i>吊り革</span></div>
+            <span class="demo-tap" aria-hidden="true"></span>
+          </div>
+          <p>選んだ乗客を希望に合う場所へ案内。</p>
+        </article>
+        <article class="howto-item">
+          <h3>3. 採点して次の駅へ</h3>
+          <div class="howto-graphic howto-score">
+            <span class="demo-star" aria-hidden="true">★</span>
+            <span class="demo-check" aria-hidden="true">✓</span>
+            <span class="demo-score-button">採点する →</span>
+          </div>
+          <p>採点して希望をチェック。「やりなおす」で配置をやり直せます。</p>
+        </article>
+      </div>
+      <div class="howto-actions">
+        <button class="btn reset" id="howtoBack" type="button">← もどる</button>
+        <button class="btn next" id="howtoStart" type="button">はじめる</button>
+      </div>
     </div>
   </section>
 </div>
