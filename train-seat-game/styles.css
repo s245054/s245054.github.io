@@ -289,3 +289,26 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
 .bottom{justify-content:flex-end}
 .buttons{width:100%;justify-content:space-between}
 @media(max-width:640px){.bottom{align-items:center}.buttons{display:flex;justify-content:space-between;width:100%}}
+
+
+/* First-visit tutorial and always-available help */
+.howto-trigger{flex:none;border:2px solid #3b5048;padding:6px 9px;background:#fff7df;color:#263e36;box-shadow:2px 2px 0 #a39c7b;font:700 13px 'DotGothic16',monospace;cursor:pointer}
+.howto-overlay{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:#24342ecc}
+.howto-overlay[hidden]{display:none}
+.howto-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:24px;background:#fff3cf;border:4px solid #3b5048;box-shadow:8px 8px 0 #17251c99;color:#293e34;font-family:'DotGothic16',monospace}
+.howto-close{position:absolute;top:9px;right:10px;width:36px;height:36px;border:2px solid #3b5048;background:#f5e5b7;color:#263e36;font-size:24px;line-height:1;cursor:pointer}
+.howto-kicker{display:inline-block;margin-bottom:6px;padding:4px 8px;background:#d6e2b9;color:#3b5048;font-size:13px;font-weight:700}
+.howto-card h2{margin:0 44px 14px 0;color:#2f5147;font-size:27px;line-height:1.3}
+.howto-item{margin:10px 0;padding:11px 13px;background:#fff9e8;border-left:5px solid #91a978}
+.howto-item h3{margin:0 0 5px;color:#31523f;font-size:18px;line-height:1.4}
+.howto-item p{margin:0;color:#293b32;font:16px/1.55 'Zen Maru Gothic','DotGothic16',sans-serif}
+.howto-start{display:block;width:100%;margin:14px 0 0;padding:11px 14px;font-size:16px}
+@media(max-width:640px){
+  .howto-trigger{padding:5px 7px;font-size:12px}
+  .howto-card{padding:18px 14px;max-height:calc(100vh - 24px)}
+  .howto-card h2{font-size:23px;margin-bottom:10px}
+  .howto-item{margin:8px 0;padding:9px 10px}
+  .howto-item h3{font-size:16px}
+  .howto-item p{font-size:15px;line-height:1.5}
+  .howto-start{min-height:46px;margin-top:10px;font-size:15px}
+}
