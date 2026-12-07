@@ -385,6 +385,41 @@ function drawStationView(){
 }
 
 
+function renderMobileSeatPicker(){
+  const panel=document.getElementById('mobileSeatPicker');
+  const isSmallScreen=window.matchMedia('(max-width:640px)').matches;
+  panel.hidden=!(isSmallScreen&&selected!==null);
+  if(panel.hidden)return;
+  document.getElementById('pickerPassenger').textContent='・'+names[selected];
+  document.getElementById('pickerWish').textContent=preferenceFor(selected).text;
+  const makeButton=(slot,container,label)=>{
+    const button=document.createElement('button');
+    const lockedWho=Object.keys(lockedAssigned).find(id=>lockedAssigned[id]===slot.id);
+    const occupant=Object.keys(assigned).find(id=>assigned[id]===slot.id);
+    const locked=lockedWho!==undefined;
+    const occupiedByOther=occupant!==undefined&&Number(occupant)!==selected;
+    button.type='button';
+    button.className='picker-slot'+(locked?' locked':'')+(occupant!==undefined?' occupied':'')+(occupant!==undefined&&Number(occupant)===selected?' current':'');
+    button.textContent=label;
+    button.setAttribute('aria-label',slot.type==='seat'?'座席 '+label:'吊り革 '+label);
+    button.disabled=locked||occupiedByOther;
+    button.title=locked?'乗車中':occupiedByOther?'使用中':'ここに配置';
+    button.onclick=()=>seatClick(slot.id);
+    container.appendChild(button);
+  };
+  const north=document.getElementById('pickerNorth');
+  const south=document.getElementById('pickerSouth');
+  const straps=document.getElementById('pickerStraps');
+  north.innerHTML='';
+  south.innerHTML='';
+  straps.innerHTML='';
+  for(const slot of slotData.filter(item=>item.type==='seat')){
+    makeButton(slot,slot.side==='north'?north:south,String(slot.id+1));
+  }
+  for(const slot of slotData.filter(item=>item.type==='strap')){
+    makeButton(slot,straps,String(slot.id-13));
+  }
+}
 function render(){
   const [title,desc]=stages[stage];
   const ids=passengerIds();
@@ -443,8 +478,10 @@ function render(){
     strapSpots.appendChild(spot);
   }
 
+  renderMobileSeatPicker();
+
   document.getElementById('passengers').innerHTML=ids.map(id=>`<div class="person ${selected===id?'active':''} ${assigned[id]!==undefined?'done':''}" data-id="${id}"><div class="person-head"><span class="face">${portrait(id)}</span><span class="pname">${names[id]}</span></div><div class="wish">${preferenceFor(id).text}</div></div>`).join('');
-  document.querySelectorAll('.person').forEach(p=>p.onclick=()=>{let id=Number(p.dataset.id);selected=selected===id?null:id;render()});
+  document.querySelectorAll('.person').forEach(p=>p.onclick=()=>{let id=Number(p.dataset.id);selected=selected===id?null:id;render();if(selected!==null&&window.matchMedia('(max-width:640px)').matches)document.getElementById('mobileSeatPicker').scrollIntoView({block:'nearest',behavior:'smooth'})});
   document.getElementById('next').disabled=Object.keys(assigned).length<count;
   const lockedCount=Object.keys(lockedAssigned).length;
   document.getElementById('toast').textContent=Object.keys(assigned).length===count?'配置OK！採点しよう':(lockedCount>0?`乗車中 ${lockedCount}人`:'');
@@ -508,6 +545,7 @@ function score(){
 
 document.getElementById('next').onclick=score;
 document.getElementById('reset').onclick=()=>{assigned={};selected=null;render()};
+document.getElementById('pickerClose').onclick=()=>{selected=null;render()};
 function startJourney(){
   if(isTraveling||stage>=stages.length-1)return;
   const fromIndex=Math.max(0,Math.min(11,stage));
