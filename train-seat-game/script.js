@@ -555,19 +555,31 @@ document.getElementById('resultNext').onclick=()=>{
   startJourney();
 };
 
-function openHowto(firstVisit=false){
-  const overlay=document.getElementById('howtoOverlay');
-  document.getElementById('howtoStart').textContent=firstVisit?'ゲームを始める':'ゲームに戻る';
-  overlay.hidden=false;
+function openHowto(){
+  document.getElementById('howtoOverlay').hidden=false;
+}
+function markHowtoSeen(){
+  try{localStorage.setItem('monorailSeatHowtoSeenV2','yes')}catch(_){}
 }
 function closeHowto(){
   document.getElementById('howtoOverlay').hidden=true;
-  try{localStorage.setItem('monorailSeatHowtoSeenV2','yes')}catch(_){}
+  markHowtoSeen();
+  if(stage===0)tutorialDismissed=true;
   updateTutorial();
 }
-document.getElementById('howtoTrigger').onclick=()=>openHowto(false);
+function continueHowto(){
+  document.getElementById('howtoOverlay').hidden=true;
+  markHowtoSeen();
+  if(stage===0){
+    tutorialDismissed=false;
+    tutorialCurrentStep=null;
+    tutorialCurrentTarget=null;
+  }
+  updateTutorial();
+}
+document.getElementById('howtoTrigger').onclick=openHowto;
 document.getElementById('howtoClose').onclick=closeHowto;
-document.getElementById('howtoStart').onclick=closeHowto;
+document.getElementById('howtoStart').onclick=continueHowto;
 
 render();
 try{
