@@ -555,14 +555,7 @@ document.getElementById('resultNext').onclick=()=>{
   startJourney();
 };
 
-function setHowtoPage(page){
-  document.getElementById('howtoPurposePage').hidden=page!==1;
-  document.getElementById('howtoOperationPage').hidden=page!==2;
-  document.getElementById('howtoTitle').textContent='遊び方（'+page+' / 2）';
-  document.getElementById('howtoSubtitle').textContent=page===1?'目的':'操作方法';
-}
 function openHowto(){
-  setHowtoPage(1);
   document.getElementById('howtoOverlay').hidden=false;
 }
 function closeHowto(){
@@ -580,8 +573,6 @@ function continueHowto(){
   updateTutorial();
 }
 document.getElementById('howtoTrigger').onclick=openHowto;
-document.getElementById('howtoNext').onclick=()=>setHowtoPage(2);
-document.getElementById('howtoBack').onclick=()=>setHowtoPage(1);
 document.getElementById('howtoClose').onclick=closeHowto;
 document.getElementById('howtoStart').onclick=continueHowto;
 
