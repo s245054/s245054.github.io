@@ -441,3 +441,6 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .howto-actions{margin-top:12px;gap:8px}.howto-actions .btn{min-width:90px;min-height:44px;padding:7px 12px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.demo-person,.demo-arrow,.demo-tap{animation:none}}
+
+.howto-heading h2 br{display:block}
+.howto-heading h2:after{content:none;display:none}
