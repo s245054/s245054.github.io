@@ -56,7 +56,7 @@ const stages=[
   ['企救丘駅','全員の希望をかなえて終点へ。','満足度 100%達成',4,4]
 ];
 
-let stage=0,total=0,assigned={},lockedAssigned={},selected=null,tutorialDismissed=false,tutorialCurrentStep=null,tutorialCurrentTarget=null,isTraveling=false;
+let stage=0,total=0,assigned={},lockedAssigned={},selected=null,tutorialDismissed=false,tutorialCurrentStep=null,tutorialCurrentTarget=null,isTraveling=false,drawnStationStage=-1;
 function passengerIds(){return stagePassengers[stage]}
 const friendOf={6:7,7:6,10:11,11:10};
 const slotData=[...Array.from({length:14},(_,id)=>({id,type:'seat',side:id<7?'north':'south',isNearDriver:[5,6].includes(id%7)})),...Array.from({length:4},(_,i)=>({id:14+i,type:'strap',side:'center',isNearDriver:i===3}))];
@@ -375,6 +375,7 @@ function landscapeSvg(index){
 }
 
 function drawStationView(){
+  if(drawnStationStage===stage)return;
   const fromIndex=Math.max(0,Math.min(11,stage));
   const track=document.getElementById('landscapeTrack');
   track.classList.remove('moving');
@@ -382,6 +383,7 @@ function drawStationView(){
   document.getElementById('outsideStation').textContent=stages[stage][0];
   document.getElementById('platformScene').hidden=false;
   document.getElementById('routeStatus').hidden=true;
+  drawnStationStage=stage;
 }
 
 
@@ -466,7 +468,9 @@ function seatClick(i){
     document.getElementById('toast').textContent='使用中の席だよ。';
     return;
   }
-  if(assigned[selected]===i){delete assigned[selected]}else{assigned[selected]=i}
+  const previousSlot=assigned[selected];
+  if(previousSlot===i)delete assigned[selected];
+  else{if(previousSlot!==undefined)delete assigned[selected];assigned[selected]=i}
   selected=null;
   render();
 }
