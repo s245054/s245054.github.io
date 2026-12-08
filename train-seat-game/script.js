@@ -144,7 +144,7 @@ function updateTutorial(){
   bubble.hidden=false;
   target.classList.add('tutorial-spotlight');
   if(tutorialCurrentStep!==step||tutorialCurrentTarget!==target){
-    target.scrollIntoView({block:'center',behavior:'smooth'});
+    if(!window.matchMedia('(max-width:1100px)').matches)target.scrollIntoView({block:'center',behavior:'smooth'});
     tutorialCurrentStep=step;
     tutorialCurrentTarget=target;
   }
@@ -593,7 +593,5 @@ document.getElementById('howtoTrigger').onclick=openHowto;
 document.getElementById('howtoClose').onclick=closeHowto;
 document.getElementById('howtoStart').onclick=continueHowto;
 
-const compactLandscape=window.matchMedia('(orientation: landscape) and (max-height: 600px) and (max-width: 1100px)').matches;
-if(compactLandscape)tutorialDismissed=true;
 render();
-if(!compactLandscape)openHowto();
+openHowto();
