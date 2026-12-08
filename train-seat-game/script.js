@@ -388,6 +388,8 @@ function drawStationView(){
 
 
 function render(){
+  const holdMobileScroll=window.matchMedia('(orientation:landscape) and (max-height:600px) and (max-width:1100px)').matches;
+  const mobileScrollY=window.scrollY;
   const [title,desc]=stages[stage];
   const ids=passengerIds();
   const count=ids.length;
@@ -451,6 +453,7 @@ function render(){
   const lockedCount=Object.keys(lockedAssigned).length;
   document.getElementById('toast').textContent=Object.keys(assigned).length===count?'配置OK！採点しよう':(lockedCount>0?`乗車中 ${lockedCount}人`:'');
   updateTutorial();
+  if(holdMobileScroll)requestAnimationFrame(()=>window.scrollTo(0,mobileScrollY));
 }
 
 function seatClick(i){
