@@ -568,3 +568,27 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .wrap{height:100vh;height:100dvh;min-height:0;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom));overflow:hidden}
   .game{flex:1;min-height:0;height:auto;overflow:hidden}
 }
+
+.landscape-guide{display:none}
+@media (orientation:landscape) and (max-height:600px) and (max-width:1100px) and (display-mode:browser){
+  .wrap{padding-top:max(4px,env(safe-area-inset-top))}
+  .landscape-guide{flex:0 0 clamp(70px,21vh,104px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#315247;text-align:center}
+  .landscape-guide strong{font:700 clamp(16px,2.6vw,23px)/1.2 'DotGothic16',monospace;text-shadow:2px 2px #fff7df}
+  .landscape-guide span{font:900 clamp(28px,5vh,40px)/.9 'DotGothic16',monospace;color:#c87542;animation:guideDown 1s ease-in-out infinite alternate}
+  @keyframes guideDown{to{transform:translateY(6px)}}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:1100px){
+  .cabin{grid-template-rows:8px minmax(26px,1fr) clamp(34px,10vh,40px) minmax(26px,1fr) 8px}
+  .aisle-row{padding:0 5px}
+  .strap-spots{width:100%;max-width:560px;grid-template-columns:repeat(4,minmax(0,82px));justify-content:space-evenly;gap:7px}
+  .strap-spot{width:100%;min-width:48px;max-width:82px;min-height:34px;height:100%}
+  .passengers{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),200px));grid-auto-rows:minmax(40px,1fr);justify-content:start;max-height:clamp(72px,25vh,100px)}
+  .person{display:grid;grid-template-columns:minmax(78px,40%) minmax(0,1fr);grid-template-rows:1fr;align-items:center;column-gap:5px;max-width:200px}
+  .person-head{grid-column:1;grid-row:1;display:flex;flex-direction:row;align-items:center;gap:3px}
+  .face{width:25px;height:30px}
+  .pname{font-size:clamp(9px,1.6vh,12px)}
+  .wish{grid-column:2;grid-row:1;align-self:center;margin:0;font-size:clamp(8px,1.45vh,10px);line-height:1.2;-webkit-line-clamp:3}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:1100px) and (display-mode:standalone){
+  .landscape-guide{display:none}
+}
