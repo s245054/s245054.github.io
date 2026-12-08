@@ -605,3 +605,11 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .result .card button{min-height:36px;margin-top:2px;padding:5px 12px;font-size:13px}
   .carryover-note{display:none}
 }
+
+@media (orientation:landscape) and (max-height:600px) and (max-width:1100px){
+  #resultStars{display:block!important;margin:0 0 4px;font-size:24px;line-height:1.05}
+  #resultFeedback{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:none;overflow:visible;padding:0;margin:5px 0 2px;border:0;text-align:center}
+  #resultFeedback .feedback-row{display:flex;align-items:center;justify-content:center;min-height:23px;padding:3px 4px;border:1px solid #b5ad8d;font-size:clamp(9px,1.6vh,12px);line-height:1.15;text-align:center;overflow:hidden}
+  #resultFeedback .feedback-row b{font-size:inherit}
+  #resultFeedback .feedback-pref{display:none}
+}
