@@ -517,7 +517,7 @@ function score(){
   document.getElementById('resultTitle').textContent=isFinal?'13駅を完走！':points===100?'100%達成！完璧な案内！':points>=60?'いい感じの旅！':'次はもっといい旅に';
   document.getElementById('resultText').innerHTML=isFinal?`13駅完走！<br>満足度 <b>${points}%</b><br>合計 <strong class="final-score">${total} / ${stages.length*100} pt</strong>`:`満足度 <b>${points}%</b><br>希望達成 ${satisfied} / ${ids.length}人`;
   if(stage===0){document.getElementById('resultText').innerHTML+='<span class="carryover-note">配置した人は次の駅まで乗車</span>';}
-  document.getElementById('resultFeedback').innerHTML=outcomes.map(({id,pref,met})=>`<div class="feedback-row ${met?'feedback-ok':'feedback-miss'}"><b>${met?'✓ 達成':'・未達'} ${names[id]}</b>：${pref.text}</div>`).join('');
+  document.getElementById('resultFeedback').innerHTML=outcomes.map(({id,pref,met})=>`<div class="feedback-row ${met?'feedback-ok':'feedback-miss'}"><b>${met?'✓ 達成':'・未達'} ${names[id]}</b><span class="feedback-pref">：${pref.text}</span></div>`).join('');
   document.getElementById('resultIcon').textContent=isFinal?'🎉🚝':points===100?'🌟🚝':'🚝';
   document.getElementById('resultNext').textContent=isFinal?'もう一度遊ぶ ↺':'つぎの駅へ →';
   document.getElementById('result').classList.add('show');
