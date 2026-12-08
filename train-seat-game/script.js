@@ -438,7 +438,7 @@ function render(){
     let who=lockedWho!==undefined?lockedWho:currentWho;
     let isLocked=lockedWho!==undefined;
     let spot=document.createElement('div');
-    spot.className='strap-spot'+(who!==undefined?' occupied':'')+(isLocked?' locked':'');
+    spot.className='strap-spot'+(who!==undefined?' occupied':'')+(isLocked?' locked':'')+(selected!==null&&assigned[selected]===spotId?' selected':'');
     spot.innerHTML=`<i class="strap-cord"></i><i class="strap-handle"></i>${who!==undefined?`<span class="standing-avatar">${portrait(Number(who))}</span>`:'<span class="standing-label">立</span>'}`;
     spot.title=isLocked?'前の駅から乗車中':'吊り革につかまって立つ';
     spot.onclick=()=>seatClick(spotId);
@@ -454,23 +454,33 @@ function render(){
 }
 
 function seatClick(i){
-  let isLocked=Object.values(lockedAssigned).includes(i);
+  const isLocked=Object.values(lockedAssigned).includes(i);
   if(isLocked){
-    document.getElementById('toast').textContent='乗車中のお客さんがいるよ。';
+    document.getElementById('toast').textContent='前の駅から乗っているお客さんが座っているよ。';
     return;
   }
+  const occupant=Object.keys(assigned).find(id=>assigned[id]===i);
   if(selected===null){
+    if(occupant!==undefined){
+      selected=Number(occupant);
+      render();
+      return;
+    }
     document.getElementById('toast').textContent='乗客を選んでね。';
     return;
   }
-  let occupant=Object.keys(assigned).find(k=>assigned[k]===i);
-  if(occupant!==undefined&&Number(occupant)!==selected){
-    document.getElementById('toast').textContent='使用中の席だよ。';
+  if(occupant!==undefined){
+    if(Number(occupant)===selected){
+      selected=null;
+      render();
+      return;
+    }
+    document.getElementById('toast').textContent=`${names[occupant]}さんが使用中だよ。空いている場所を選んでね。`;
     return;
   }
   const previousSlot=assigned[selected];
-  if(previousSlot===i)delete assigned[selected];
-  else{if(previousSlot!==undefined)delete assigned[selected];assigned[selected]=i}
+  if(previousSlot!==undefined)delete assigned[selected];
+  assigned[selected]=i;
   selected=null;
   render();
 }
