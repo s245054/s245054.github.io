@@ -576,5 +576,7 @@ document.getElementById('howtoTrigger').onclick=openHowto;
 document.getElementById('howtoClose').onclick=closeHowto;
 document.getElementById('howtoStart').onclick=continueHowto;
 
+const compactLandscape=window.matchMedia('(orientation: landscape) and (max-height: 600px) and (max-width: 1100px)').matches;
+if(compactLandscape)tutorialDismissed=true;
 render();
-openHowto();
+if(!compactLandscape)openHowto();
