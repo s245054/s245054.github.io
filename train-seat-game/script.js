@@ -65,7 +65,7 @@ const slotById=Object.fromEntries(slotData.map(slot=>[slot.id,slot]));
 function singlePrefText(type,id){
   if(type==='friend')return `友だちの${names[friendOf[id]]}さんのとなりがいい`;
   if(preferenceCopy[type])return preferenceCopy[type][id%preferenceCopy[type].length];
-  return {coupler:'連結部に近い席がいい',door_end:'ドア横の端席がいい',middle:'真ん中の席がいい',quiet:'静かに一人で座りたい'}[type];
+  return {coupler:'連結部に近い席がいい',door_end:'ドアの横の席がいい',middle:'真ん中の席がいい',quiet:'静かに一人で座りたい'}[type];
 }
 
 function preferenceFor(id){
