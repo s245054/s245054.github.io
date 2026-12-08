@@ -489,26 +489,3 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .howto-actions{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.purpose-train,.purpose-star{animation:none}}
-
-
-/* Mobile seat and strap picker with large tap targets */
-.mobile-seat-picker{display:none}
-.mobile-seat-picker[hidden]{display:none!important}
-@media(max-width:640px){
-  .mobile-seat-picker{display:block;margin:10px 0 2px;padding:10px;background:#fff6dc;border:2px solid #3b5048;box-shadow:3px 3px 0 #a5a07c;color:#263e36}
-  .picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
-  .picker-head strong{font:700 15px 'DotGothic16',monospace}
-  .picker-head span{font:700 15px 'DotGothic16',monospace;color:#395746}
-  .picker-head p{margin:3px 0 0;color:#3d493d;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
-  .picker-close{flex:none;min-height:40px;padding:5px 8px;border:2px solid #3b5048;background:#ded8bd;color:#263e36;font:700 12px 'DotGothic16',monospace}
-  .picker-bank{margin-top:7px}
-  .picker-bank>b{display:block;margin-bottom:4px;color:#334c3e;font:700 13px 'DotGothic16',monospace}
-  .picker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
-  .picker-strap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-  .picker-slot{width:100%;min-width:0;min-height:44px;aspect-ratio:1/1;padding:0;border:2px solid #536b58;background:#d5e2bd;color:#243b31;box-shadow:0 2px 0 #9ca17f;font:700 15px 'DotGothic16',monospace;touch-action:manipulation}
-  .picker-slot:active{transform:translateY(1px);box-shadow:none}
-  .picker-slot.current{border-color:#c87442;background:#ffedbd;box-shadow:inset 0 0 0 2px #f4d7a0}
-  .picker-slot.occupied{background:#f0d1a3;border-color:#9f7650}
-  .picker-slot.locked,.picker-slot:disabled{background:#d7d5ca;color:#76796f;border-color:#9a9b91;box-shadow:none;opacity:.72;cursor:not-allowed}
-}
-@media(max-width:360px){.picker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
