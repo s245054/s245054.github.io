@@ -592,3 +592,4 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
 @media (orientation:landscape) and (max-height:600px) and (max-width:1100px) and (display-mode:standalone){
   .landscape-guide{display:none}
 }
+.strap-spot.selected{position:relative;z-index:2;outline:3px dashed #d77844;outline-offset:1px;background:#ffedbd}
