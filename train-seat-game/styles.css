@@ -544,7 +544,6 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .bottom{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;margin:0;padding:0}
   .buttons{display:flex;gap:6px}
   .btn{min-height:34px;padding:4px 12px;font-size:12px}
-  .howto-overlay,.tutorial-layer,.tutorial-bubble{display:none!important}
 }
 @media (orientation:landscape) and (max-height:390px) and (max-width:1100px){
   .wrap{padding:2px 6px}
@@ -612,4 +611,42 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   #resultFeedback .feedback-row{display:flex;align-items:center;justify-content:center;min-height:23px;padding:3px 4px;border:1px solid #b5ad8d;font-size:clamp(9px,1.6vh,12px);line-height:1.15;text-align:center;overflow:hidden}
   #resultFeedback .feedback-row b{font-size:inherit}
   #resultFeedback .feedback-pref{display:none}
+}
+
+@media (orientation:landscape) and (max-height:600px) and (max-width:1100px){
+  .howto-overlay{padding:max(5px,env(safe-area-inset-top)) 8px max(5px,env(safe-area-inset-bottom))}
+  .howto-card{width:min(94vw,620px);max-height:calc(100dvh - 12px);overflow-y:auto;padding:10px 14px;border-width:3px;box-shadow:5px 5px 0 #17251c99}
+  .howto-heading{margin:0 24px 5px}
+  .howto-heading .howto-kicker{margin:0;padding:2px 6px;font-size:10px}
+  .howto-heading h2{margin:2px 0;font-size:clamp(18px,4vh,25px);line-height:1.15}
+  .howto-heading p{font-size:12px;line-height:1.2}
+  .howto-purpose-graphic{height:clamp(72px,20vh,108px);margin:5px 0;padding:4px 8px;gap:8px}
+  .purpose-passenger{font-size:9px}
+  .purpose-passenger img,.purpose-second-passenger{width:28px;height:38px}
+  .purpose-arrow{font-size:25px}
+  .purpose-train{width:min(34vw,250px);height:clamp(52px,14vh,74px);padding:6px 8px 10px;border-width:3px;box-shadow:inset 0 -8px #b4c3a4,0 4px 0 #75836c}
+  .purpose-train-windows{gap:4px}
+  .purpose-train-windows i{height:22px;border-width:2px}
+  .purpose-train-seats{left:10px;right:10px;bottom:4px;height:17px;gap:4px}
+  .purpose-train-seats i{height:14px;border-width:2px;border-bottom-width:4px}
+  .purpose-train-seats b{bottom:15px;height:13px}
+  .purpose-train-seats b:after{left:-6px;bottom:-5px;width:9px;height:7px;border-width:2px}
+  .purpose-wheel{bottom:-12px;width:16px;height:7px}
+  .wheel-left{left:28px}.wheel-right{right:28px}
+  .purpose-star{font-size:30px}
+  .howto-purpose-copy{margin:5px 2px 7px;font-size:clamp(14px,3.2vh,18px);line-height:1.3}
+  .howto-actions{margin-top:5px;gap:7px}
+  .howto-actions .btn{min-width:82px;min-height:34px;padding:5px 10px;font-size:13px}
+  .tutorial-bubble{width:min(360px,calc(100vw - 20px));padding:8px 10px;border-width:2px;box-shadow:3px 3px 0 #475544,0 5px 18px #18211c55}
+  .tutorial-bubble strong{margin-bottom:3px;padding:1px 7px;font-size:11px}
+  .tutorial-bubble p{margin:2px 0 6px;font-size:12px;line-height:1.3}
+  .tutorial-bubble button{padding:4px 9px;font-size:11px}
+}
+@media (orientation:portrait) and (max-width:900px){
+  .howto-overlay{padding:10px}
+  .howto-card{width:min(100%,560px);max-height:calc(100dvh - 20px);overflow-y:auto;padding:14px;border-width:3px}
+  .howto-purpose-graphic{height:clamp(108px,23vh,160px);margin:7px 0;padding:6px;gap:5px}
+  .howto-purpose-copy{margin:6px 2px 10px;font-size:clamp(16px,4.8vw,21px);line-height:1.35}
+  .howto-actions .btn{min-height:42px}
+  .tutorial-bubble{width:min(360px,calc(100vw - 20px));padding:10px}
 }
