@@ -573,7 +573,7 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .wrap{padding-top:max(4px,env(safe-area-inset-top))}
   .landscape-guide{flex:0 0 clamp(70px,21vh,104px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#315247;text-align:center}
   .landscape-guide strong{font:700 clamp(16px,2.6vw,23px)/1.2 'DotGothic16',monospace;text-shadow:2px 2px #fff7df}
-  .landscape-guide span{font:900 clamp(28px,5vh,40px)/.9 'DotGothic16',monospace;color:#c87542;animation:guideDown 1s ease-in-out infinite alternate}
+  .guide-scroll-hint{display:flex;align-items:center;justify-content:center;gap:8px}.guide-scroll-hint span{font:900 clamp(28px,5vh,40px)/.9 'DotGothic16',monospace;color:#c87542;animation:guideDown 1s ease-in-out infinite alternate}.guide-scroll-hint small{font:700 clamp(11px,1.8vh,14px)/1.2 'DotGothic16',monospace;color:#465b4c}
   @keyframes guideDown{to{transform:translateY(6px)}}
 }
 @media (orientation:landscape) and (max-height:600px) and (max-width:1100px){
