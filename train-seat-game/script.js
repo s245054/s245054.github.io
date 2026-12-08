@@ -91,7 +91,7 @@ function positionTutorialBubble(){
   if(!target)return;
   const rect=target.getBoundingClientRect();
   if(!bubble||bubble.hidden)return;
-  const width=Math.min(420,window.innerWidth-28);
+  const width=bubble.offsetWidth||Math.min(420,window.innerWidth-28);
   const bubbleHeight=bubble.offsetHeight||106;
   const left=Math.max(14,Math.min(window.innerWidth-width-14,rect.left+(rect.width-width)/2));
   const top=Math.max(10,Math.min(window.innerHeight-bubbleHeight-10,rect.top-bubbleHeight-12));
