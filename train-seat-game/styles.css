@@ -489,3 +489,70 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .howto-actions{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.purpose-train,.purpose-star{animation:none}}
+
+.orientation-notice{display:none}
+@media (orientation:portrait) and (max-width:900px){
+  html,body{width:100%;height:100%;overflow:hidden}
+  .wrap{visibility:hidden}
+  .orientation-notice{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:#d8dfbd;color:#273b38;text-align:center;font-family:'DotGothic16',monospace}
+  .orientation-notice span{font-size:64px;line-height:1;animation:rotateHint 1.5s ease-in-out infinite alternate}
+  .orientation-notice strong{font-size:clamp(20px,6vw,28px)}
+  @keyframes rotateHint{to{transform:rotate(90deg)}}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:1100px){
+  html,body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+  .orientation-notice{display:none}
+  .wrap{width:100%;max-width:none;height:100vh;height:100dvh;min-height:0;padding:4px 8px;display:flex;flex-direction:column;overflow:hidden}
+  .hero,.top,.bar,.mission,.people-title,.toast,.footer{display:none!important}
+  .game{flex:1;min-height:0;width:100%;padding:4px 7px;display:flex;flex-direction:column;gap:4px;overflow:hidden;box-shadow:none}
+  .scene{flex:1 1 0;min-height:0;padding:3px 5px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+  .outside{position:relative;inset:auto;width:100%;height:clamp(24px,7vh,34px);flex:none;margin:0;overflow:hidden}
+  .landscape-window{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+  .platform-scene{height:100%;overflow:hidden}
+  .station-board{transform:scale(.72);transform-origin:top right}
+  .route-status{font-size:10px}
+  .train-front,.wheelset{display:none!important}
+  .car-shell{flex:1 1 0;min-height:0;width:100%;padding:0 4px;overflow:hidden;display:flex;flex-direction:column}
+  .car{flex:1 1 0;width:100%;height:100%;min-height:0;padding:4px;gap:3px;overflow:hidden}
+  .cabin{flex:1 1 0;min-width:0;min-height:0;grid-template-rows:8px minmax(28px,1fr) clamp(24px,8vh,32px) minmax(28px,1fr) 8px;column-gap:1px;row-gap:0;padding:2px 1px}
+  .window-strip{min-height:0}
+  .aisle-row{min-height:0;height:100%;padding:0 3px;gap:4px}
+  .aisle-label{font-size:8px}
+  .strap-spots{gap:3px}
+  .strap-spot{height:100%;min-width:0;font-size:7px}
+  .strap-cord{height:8px}
+  .strap-handle{top:6px;width:10px;height:8px}
+  .seat{width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:1/1}
+  .seat .avatar{width:min(30px,70%);height:85%}
+  .seat .num{font-size:8px}
+  .seat .zone-tag{font-size:6px}
+  .car-door{font-size:7px}
+  .driver{width:42px;min-width:42px;padding:4px 2px;gap:3px}
+  .instrument-stack{gap:3px}
+  .gauge{width:17px;height:17px}
+  .gauge:before{left:7px;top:2px;height:5px}
+  .gauge:after{left:5px;top:5px}
+  .driver-label{font-size:7px}
+  .master-lever{transform:scale(.72)}
+  .people-title{display:none!important}
+  .passengers{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;width:100%;max-height:clamp(64px,23vh,92px);overflow:hidden;padding:0}
+  .person{min-width:0;width:100%;min-height:0;height:100%;padding:3px 5px;overflow:hidden}
+  .person-head{min-height:0;gap:4px}
+  .face{width:26px;height:32px;flex:none}
+  .pname{font-size:clamp(10px,1.8vh,13px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wish{margin-top:1px;font-size:clamp(8px,1.5vh,10px);line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+  .bottom{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;margin:0;padding:0}
+  .buttons{display:flex;gap:6px}
+  .btn{min-height:34px;padding:4px 12px;font-size:12px}
+  .howto-overlay,.tutorial-layer,.tutorial-bubble{display:none!important}
+}
+@media (orientation:landscape) and (max-height:390px) and (max-width:1100px){
+  .wrap{padding:2px 6px}
+  .game{padding:3px 5px;gap:2px}
+  .scene{padding:2px 4px;gap:1px}
+  .outside{height:24px}
+  .passengers{max-height:64px;gap:3px}
+  .person{padding:2px 4px}
+  .face{width:23px;height:28px}
+  .bottom .btn{min-height:31px}
+}
