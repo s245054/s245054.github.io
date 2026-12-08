@@ -587,6 +587,9 @@ function continueHowto(){
     tutorialCurrentStep=null;
     tutorialCurrentTarget=null;
   }
+  if(window.matchMedia('(orientation:landscape) and (max-height:600px) and (max-width:1100px)').matches){
+    document.querySelector('.game').scrollIntoView({block:'start',behavior:'smooth'});
+  }
   updateTutorial();
 }
 document.getElementById('howtoTrigger').onclick=openHowto;
