@@ -14,8 +14,7 @@ const stagePassengers=[
   [12, 13, 14],
   [10, 11, 0, 1],
   [4, 5, 8, 9],
-  [6, 7, 12, 13],
-  [10, 11, 1, 9]
+  [6, 7, 12, 13]
 ];
 
 const basePreferenceTypes=['coupler','door_end','middle','quiet','door_end','middle','friend','friend','coupler','door_end','friend','friend','coupler','middle','quiet'];
@@ -36,8 +35,7 @@ const stagePreferenceOverrides={
   8:{12:['near_driver','side_south']},
   9:{1:['near_driver','side_north']},
   10:{4:['near_driver','stand_strap'],5:['side_north','middle'],8:'stand_strap'},
-  11:{12:'near_driver',13:'stand_strap'},
-  12:{1:['near_driver','side_north'],9:['side_south','door_end']}
+  11:{12:'near_driver',13:'stand_strap'}
 };
 
 const stages=[
@@ -52,11 +50,10 @@ const stages=[
   ['守恒駅','運転席近く＋下側。','複合条件をクリア',3,3],
   ['徳力公団前駅','ペアと上側席を確認。','希望をすべてかなえる',4,4],
   ['徳力嵐山口駅','運転席近く・上側・吊り革。','希望をすべてかなえる',4,4],
-  ['志井駅','乗車中の人を避けてペア席へ。','友だち同士で隣席に',4,4],
-  ['企救丘駅','全員の希望をかなえて終点へ。','満足度 100%達成',4,4]
+  ['志井駅','乗車中の人を避けてペア席へ。','友だち同士で隣席に',4,4]
 ];
 
-let stage=0,total=0,assigned={},lockedAssigned={},selected=null,tutorialDismissed=false,tutorialCurrentStep=null,tutorialCurrentTarget=null,isTraveling=false,drawnStationStage=-1;
+let stage=0,total=0,stageScores=[],reachedGoal=false,assigned={},lockedAssigned={},selected=null,tutorialDismissed=false,tutorialCurrentStep=null,tutorialCurrentTarget=null,isTraveling=false,drawnStationStage=-1;
 function passengerIds(){return stagePassengers[stage]}
 const friendOf={6:7,7:6,10:11,11:10};
 const slotData=[...Array.from({length:14},(_,id)=>({id,type:'seat',side:id<7?'north':'south',isNearDriver:[5,6].includes(id%7)})),...Array.from({length:4},(_,i)=>({id:14+i,type:'strap',side:'center',isNearDriver:i===3}))];
@@ -393,14 +390,17 @@ function render(){
   const [title,desc]=stages[stage];
   const ids=passengerIds();
   const count=ids.length;
-  document.getElementById('stageLabel').textContent=`STAGE ${stage+1} / 13`;
+  document.getElementById('stageLabel').textContent=`STAGE ${stage+1} / ${stages.length}`;
   document.getElementById('stageTitle').textContent=title;
   document.getElementById('stageDesc').textContent=desc;
   const nextStage=stages[stage+1];
-  document.getElementById('nextStation').textContent=nextStage?`次：${nextStage[0]}`:'終点';
+  const nextStation=document.getElementById('nextStation');
+  const isLastStage=stage===stages.length-1;
+  nextStation.classList.toggle('goal-station',isLastStage);
+  nextStation.textContent=nextStage?`次：${nextStage[0]}`:'次：企救丘駅（終点）';
   drawStationView();
   document.getElementById('totalScore').textContent=total;
-  document.getElementById('progress').innerHTML=stages.map((_,i)=>`<i class="pip ${i<stage?'done':''}"></i>`).join('');
+  document.getElementById('progress').innerHTML=stages.map((_,i)=>`<i class="pip ${i<stage?'done':''} ${i===stage?'current':''}"></i>`).join('');
 
   const grid=document.getElementById('seatGrid');
   grid.innerHTML='<div class="window-strip" style="grid-column:2/4;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:5/8;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:9/11;grid-row:1" aria-label="窓"></div><div class="window-strip" style="grid-column:2/4;grid-row:5" aria-label="窓"></div><div class="window-strip" style="grid-column:5/8;grid-row:5" aria-label="窓"></div><div class="window-strip" style="grid-column:9/11;grid-row:5" aria-label="窓"></div><div class="aisle-row" style="grid-column:1/11;grid-row:3"><div class="strap-spots" id="strapSpots"></div></div><div class="coupler-gap" style="grid-column:1;grid-row:1/6" title="連結部">連結部</div>';
@@ -512,25 +512,43 @@ function preferenceMet(pref,slot,id){
 
 function score(){
   let ids=passengerIds(),outcomes=ids.map(id=>{const pref=preferenceFor(id),slot=slotById[assigned[id]],met=preferenceMet(pref,slot,id);return {id,pref,met}}),satisfied=outcomes.filter(x=>x.met).length;
-  let points=Math.round(100*satisfied/ids.length);total+=points;let isFinal=stage===stages.length-1;
+  let points=Math.round(100*satisfied/ids.length);stageScores[stage]=points;total=stageScores.reduce((sum,value)=>sum+(value||0),0);let isLastStage=stage===stages.length-1;
   document.getElementById('resultStars').textContent=points===100?'★★★':points>=60?'★★☆':'★☆☆';
-  document.getElementById('resultTitle').textContent=isFinal?'13駅を完走！':points===100?'100%達成！完璧な案内！':points>=60?'いい感じの旅！':'次はもっといい旅に';
-  document.getElementById('resultText').innerHTML=isFinal?`13駅完走！<br>満足度 <b>${points}%</b><br>合計 <strong class="final-score">${total} / ${stages.length*100} pt</strong>`:`満足度 <b>${points}%</b><br>希望達成 ${satisfied} / ${ids.length}人`;
+  document.getElementById('resultTitle').textContent=points===100?'100%達成！完璧な案内！':points>=60?'いい感じの旅！':'次はもっといい旅に';
+  document.getElementById('resultText').innerHTML=`満足度 <b>${points}%</b><br>希望達成 ${satisfied} / ${ids.length}人${isLastStage?'<br><b>次はいよいよ企救丘の終点へ！</b>':''}`;
   if(stage===0){document.getElementById('resultText').innerHTML+='<span class="carryover-note">配置した人は次の駅まで乗車</span>';}
   document.getElementById('resultFeedback').innerHTML=outcomes.map(({id,pref,met})=>`<div class="feedback-row ${met?'feedback-ok':'feedback-miss'}"><b>${met?'✓ 達成':'・未達'} ${names[id]}</b><span class="feedback-pref">：${pref.text}</span></div>`).join('');
-  document.getElementById('resultIcon').textContent=isFinal?'🎉🚝':points===100?'🌟🚝':'🚝';
-  document.getElementById('resultNext').textContent=isFinal?'もう一度遊ぶ ↺':'つぎの駅へ →';
+  document.getElementById('resultIcon').textContent=points===100?'🌟🚝':'🚝';
+  document.getElementById('resultNext').textContent=isLastStage?'企救丘・ゴールへ →':'つぎの駅へ →';
   document.getElementById('result').classList.add('show');
+}
+
+function showFinalSummary(){
+  const average=Math.round(total/stages.length);
+  const stars=average===100?'★★★':average>=60?'★★☆':'★☆☆';
+  document.getElementById('finalTotalScore').textContent=`${total.toLocaleString('ja-JP')} / ${(stages.length*100).toLocaleString('ja-JP')} pt`;
+  document.getElementById('finalAverage').textContent=average+'%';
+  document.getElementById('finalStars').textContent=stars;
+  document.getElementById('finalStageResults').innerHTML=stages.map(([station],i)=>{
+    const points=stageScores[i]||0;
+    const stationStars=points===100?'★★★':points>=60?'★★☆':'★☆☆';
+    return `<div class="final-stage-row"><span>${String(i+1).padStart(2,'0')}　${station}</span><span class="final-stage-rating"><span>${stationStars}</span><b>${points} pt</b></span></div>`;
+  }).join('');
+  const finalResult=document.getElementById('finalResult');
+  finalResult.classList.add('show');
+  finalResult.setAttribute('aria-hidden','false');
+  document.body.classList.add('final-result-open');
+  document.getElementById('playAgain').focus({preventScroll:true});
 }
 
 document.getElementById('next').onclick=score;
 document.getElementById('reset').onclick=()=>{assigned={};selected=null;render()};
 function startJourney(){
-  if(isTraveling||stage>=stages.length-1)return;
+  if(isTraveling||reachedGoal)return;
   const fromIndex=Math.max(0,Math.min(11,stage));
   const toIndex=Math.max(0,Math.min(11,stage+1));
   const from=stages[stage][0].replace(/駅$/,'');
-  const to=stages[stage+1][0].replace(/駅$/,'');
+  const to=stages[stage+1]?stages[stage+1][0].replace(/駅$/,''):'企救丘';
   isTraveling=true;
   tutorialDismissed=true;
   updateTutorial();
@@ -548,28 +566,50 @@ function startJourney(){
   void track.offsetWidth;
   track.classList.add('moving');
   window.setTimeout(()=>{
-    lockedAssigned={...assigned};
-    stage++;
-    assigned={};
-    selected=null;
     isTraveling=false;
     document.body.classList.remove('is-traveling');
     document.querySelector('.scene').classList.remove('is-running');
     document.querySelector('.car-shell').classList.remove('is-running');
     document.querySelector('.car').classList.remove('is-running');
-    render();
+    if(stage<stages.length-1){
+      lockedAssigned={...assigned};
+      stage++;
+      assigned={};
+      selected=null;
+      render();
+      return;
+    }
+    reachedGoal=true;
+    lockedAssigned={};
+    assigned={};
+    selected=null;
+    track.classList.remove('moving');
+    track.innerHTML=landscapeSvg(toIndex)+landscapeSvg(toIndex);
+    document.getElementById('outsideStation').textContent='企救丘駅';
+    document.getElementById('platformScene').hidden=false;
+    document.getElementById('routeStatus').hidden=true;
+    document.getElementById('stageLabel').textContent='GOAL / 終点';
+    document.getElementById('stageTitle').textContent='企救丘駅';
+    document.getElementById('stageDesc').textContent='12ステージ完走！おつかれさまでした。';
+    document.getElementById('nextStation').textContent='🏁 ゴール！';
+    document.getElementById('nextStation').classList.add('goal-station');
+    document.getElementById('progress').innerHTML=stages.map(()=>'<i class="pip done"></i>').join('');
+    showFinalSummary();
   },3000);
 }
 
 document.getElementById('resultNext').onclick=()=>{
   if(isTraveling)return;
-  if(stage===stages.length-1){
-    document.getElementById('result').classList.remove('show');
-    stage=0;total=0;lockedAssigned={};tutorialDismissed=false;tutorialCurrentStep=null;tutorialCurrentTarget=null;
-    assigned={};selected=null;render();
-    return;
-  }
   startJourney();
+};
+
+document.getElementById('playAgain').onclick=()=>{
+  document.getElementById('finalResult').classList.remove('show');
+  document.getElementById('finalResult').setAttribute('aria-hidden','true');
+  document.body.classList.remove('final-result-open');
+  document.getElementById('result').classList.remove('show');
+  stage=0;total=0;stageScores=[];reachedGoal=false;lockedAssigned={};tutorialDismissed=false;tutorialCurrentStep=null;tutorialCurrentTarget=null;
+  assigned={};selected=null;drawnStationStage=-1;render();
 };
 
 function openHowto(){
@@ -598,3 +638,4 @@ document.getElementById('howtoStart').onclick=continueHowto;
 
 render();
 openHowto();
+
