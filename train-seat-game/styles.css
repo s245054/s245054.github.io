@@ -710,3 +710,11 @@ body.final-result-open{overflow:hidden}
   .tutorial-bubble{width:min(360px,calc(100vw - 20px));padding:10px}
 }
 
+/* Passenger wishes: larger, readable text that wraps within each card. */
+.person{box-sizing:border-box;max-width:100%}
+.wish{font-size:15px;line-height:1.5;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:640px){
+  .person{min-width:0;width:100%}
+  .wish{font-size:14px;line-height:1.45;margin-top:5px}
+}
+
