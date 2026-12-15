@@ -20,7 +20,7 @@ const stagePassengers=[
 const basePreferenceTypes=['coupler','door_end','middle','quiet','door_end','middle','friend','friend','coupler','door_end','friend','friend','coupler','middle','quiet'];
 const preferenceCopy={
   stand_strap:['もうすぐ降りるから立っていたい','吊り革につかまりたい'],
-  near_driver:['運転席の近くがいい','前の景色を見たい'],
+  near_driver:['運転席の近くがいい','前の景色を見たい！'],
   side_north:['景色が見やすい上側の席がいい','上側の席に座りたい'],
   side_south:['日差しを避けたいから下側の席がいい','下側の席が落ち着く']
 };
@@ -39,18 +39,18 @@ const stagePreferenceOverrides={
 };
 
 const stages=[
-  ['小倉駅','連結部か吊り革に注目','希望をすべてかなえる',2,2],
-  ['平和通駅','乗車中の人に注意','希望をすべてかなえる',3,3],
-  ['旦過駅','ゆう・ふみを隣同士に','友だちの希望をかなえる',3,3],
-  ['香春口三萩野駅','運転席側・連結部に注目','座席位置の希望をかなえる',3,3],
-  ['片野駅','もも・そうたを隣同士に','友だちの希望をかなえる',3,3],
-  ['城野駅','上側・下側の希望を確認','希望をすべてかなえる',3,3],
-  ['北方駅','一人で静かに座れる席へ','ひとり席を確保',4,4],
-  ['競馬場前駅','ペアと吊り革の希望を確認','希望をすべてかなえる',4,4],
-  ['守恒駅','運転席近く＋下側','複合条件をクリア',3,3],
-  ['徳力公団前駅','ペアと上側席を確認','希望をすべてかなえる',4,4],
-  ['徳力嵐山口駅','運転席近く・上側・吊り革','希望をすべてかなえる',4,4],
-  ['志井駅','乗車中の人を避けてペア席へ','友だち同士で隣席に',4,4]
+  ['小倉駅','連結部か吊り革に注目。','希望をすべてかなえる',2,2],
+  ['平和通駅','乗車中の人に注意。','希望をすべてかなえる',3,3],
+  ['旦過駅','ゆう・ふみを隣同士に。','友だちの希望をかなえる',3,3],
+  ['香春口三萩野駅','運転席側・連結部に注目。','座席位置の希望をかなえる',3,3],
+  ['片野駅','もも・そうたを隣同士に。','友だちの希望をかなえる',3,3],
+  ['城野駅','上側・下側の希望を確認。','希望をすべてかなえる',3,3],
+  ['北方駅','一人で静かに座れる席へ。','ひとり席を確保',4,4],
+  ['競馬場前駅','ペアと吊り革の希望を確認。','希望をすべてかなえる',4,4],
+  ['守恒駅','運転席近く＋下側。','複合条件をクリア',3,3],
+  ['徳力公団前駅','ペアと上側席を確認。','希望をすべてかなえる',4,4],
+  ['徳力嵐山口駅','運転席近く・上側・吊り革。','希望をすべてかなえる',4,4],
+  ['志井駅','乗車中の人を避けてペア席へ。','友だち同士で隣席に',4,4]
 ];
 
 let stage=0,total=0,stageScores=[],reachedGoal=false,assigned={},lockedAssigned={},selected=null,tutorialDismissed=false,tutorialCurrentStep=null,tutorialCurrentTarget=null,isTraveling=false,drawnStationStage=-1;
@@ -447,7 +447,12 @@ function render(){
     strapSpots.appendChild(spot);
   }
 
-  document.getElementById('passengers').innerHTML=ids.map(id=>`<div class="person ${selected===id?'active':''} ${assigned[id]!==undefined?'done':''}" data-id="${id}"><div class="person-head"><span class="face">${portrait(id)}</span><span class="pname">${names[id]}</span></div><div class="wish">${preferenceFor(id).text}</div></div>`).join('');
+  document.getElementById('passengers').innerHTML=ids.map(id=>{
+    const wish=preferenceFor(id).text;
+    const wishLength=Array.from(wish).length;
+    const wishSize=wishLength>34?'wish-long':wishLength>22?'wish-medium':'wish-short';
+    return `<div class="person ${selected===id?'active':''} ${assigned[id]!==undefined?'done':''}" data-id="${id}"><div class="person-head"><span class="face">${portrait(id)}</span><span class="pname">${names[id]}</span></div><div class="wish ${wishSize}">${wish}</div></div>`;
+  }).join('');
   document.querySelectorAll('.person').forEach(p=>p.onclick=()=>{let id=Number(p.dataset.id);selected=selected===id?null:id;render()});
   document.getElementById('next').disabled=Object.keys(assigned).length<count;
   const lockedCount=Object.keys(lockedAssigned).length;
