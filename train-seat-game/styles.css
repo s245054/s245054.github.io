@@ -732,4 +732,23 @@ body.final-result-open{overflow:hidden}
   .wish.wish-medium{font-size:clamp(8px,1.3vh,9px)}
   .wish.wish-long{font-size:clamp(7px,1.15vh,8px)}
 }
+@media (orientation:portrait) and (max-width:640px){
+  .passengers{grid-auto-rows:82px}
+  .person{height:82px;min-height:82px;padding:3px 5px;border-width:2px}
+  .person-head{flex-basis:29px;min-height:29px;gap:4px}
+  .face{width:25px;height:28px}
+  .pname{font-size:13px;font-weight:900}
+  .wish{font-size:12px;font-weight:700}
+  .wish.wish-medium{font-size:11px}
+  .wish.wish-long{font-size:10px}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:1100px){
+  .passengers{height:clamp(56px,17vh,72px);max-height:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),170px));grid-auto-rows:minmax(0,1fr);gap:3px}
+  .person{padding:2px 4px;border-width:2px;column-gap:4px}
+  .face{width:22px;height:26px}
+  .pname{font-size:clamp(10px,1.65vh,12px);font-weight:900}
+  .wish{font-size:clamp(9px,1.3vh,10px);font-weight:800;line-height:1.15}
+  .wish.wish-medium{font-size:clamp(8px,1.2vh,9px)}
+  .wish.wish-long{font-size:clamp(7px,1.05vh,8px)}
+}
 
