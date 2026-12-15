@@ -375,6 +375,48 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
 }
 @media(prefers-reduced-motion:reduce){.howto-card,.howto-person,.flow-arrow,.tap-arrow,.tap-ripple{animation:none}}
 
+/* Kikuoka terminal: a dedicated game-complete screen, separate from station scoring */
+body.final-result-open{overflow:hidden}
+.final-result{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;background:rgba(29,42,36,.9);overflow:hidden;overscroll-behavior:contain}
+.final-result.show{display:grid;animation:final-screen-in .35s ease-out both}
+.final-card{box-sizing:border-box;width:min(760px,100%);height:min(680px,calc(100vh - 40px));height:min(680px,calc(100dvh - 40px));max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden;padding:24px 28px;background:#fff7df;border:5px solid #3b5048;box-shadow:10px 10px 0 #101e17a8;color:#273b38}
+.final-kicker{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 12px 'DotGothic16',monospace;color:#52664d;letter-spacing:1px}
+.final-kicker span:first-child{padding:4px 8px;background:#78966b;color:#fff7df;border:2px solid #3b5048}
+.final-arrival{align-self:center;margin:12px 0 2px;padding:7px 16px;border:3px solid #b98d3e;background:#f8e8b3;color:#614619;font-size:clamp(16px,2vw,21px);font-weight:900;text-align:center;box-shadow:4px 4px 0 #d7c287}
+.final-card h2{margin:4px 0 10px;text-align:center;font:900 clamp(22px,3vw,32px) 'DotGothic16',monospace;color:#315a45}
+.final-stats{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:8px;margin-bottom:12px}
+.final-stats>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 5px;border:2px solid #73806b;background:#f1ebcf;text-align:center}
+.final-stats small{font-size:12px;color:#59644f}
+.final-stats strong{margin-top:3px;font:700 clamp(15px,2vw,22px) 'DotGothic16',monospace;color:#315a73;overflow-wrap:anywhere}
+.final-list-heading{flex:none;margin:0 0 4px;font-weight:900;color:#465a49}
+.final-stage-list{min-height:0;flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;gap:0 18px;overflow-y:auto;overscroll-behavior:contain;padding:2px 7px;border-top:2px dashed #a79b77;border-bottom:2px dashed #a79b77}
+.final-stage-row{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 2px;border-bottom:1px dotted #d2c7a5;color:#435546;font-size:13px}
+.final-stage-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.final-stage-rating{flex:none;display:flex;align-items:center;gap:5px;color:#a36e31;white-space:nowrap}
+.final-stage-rating b{color:#315a73}
+.final-restart{flex:none;width:min(100%,360px);min-height:54px;align-self:center;margin-top:12px!important;font-size:17px}
+.pip.current{background:#e8b84f;box-shadow:0 0 0 2px #fff4d1}
+.next-station.goal-station{border-color:#b98d3e;background:#f8e8b3;color:#6c4f1b;font-weight:900;padding:4px 9px}
+@keyframes final-screen-in{from{opacity:0}to{opacity:1}}
+@media(max-width:640px){
+  .final-result{padding:8px}
+  .final-card{width:100%;height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:11px 12px;border-width:3px;box-shadow:5px 5px 0 #101e17a8}
+  .final-kicker{font-size:10px;letter-spacing:.5px}
+  .final-arrival{margin:8px 0 1px;padding:5px 9px;border-width:2px;font-size:clamp(14px,4.5vw,18px);box-shadow:2px 2px 0 #d7c287}
+  .final-card h2{margin:3px 0 6px;font-size:clamp(18px,5.2vw,25px)}
+  .final-stats{grid-template-columns:1.3fr .7fr .7fr;gap:4px;margin-bottom:7px}
+  .final-stats>div{padding:5px 3px;border-width:1px}
+  .final-stats small{font-size:9px}
+  .final-stats strong{font-size:clamp(12px,3.5vw,16px)}
+  .final-list-heading{font-size:12px}
+  .final-stage-list{grid-template-columns:minmax(0,1fr);padding:1px 5px}
+  .final-stage-row{gap:5px;padding:4px 1px;font-size:11px}
+  .final-stage-rating{gap:3px;font-size:10px}
+  .final-restart{width:100%;min-height:48px;margin-top:8px!important;font-size:15px}
+  .next-station.goal-station{font-size:10px;padding:3px 6px}
+}
+@media(prefers-reduced-motion:reduce){.final-result.show{animation:none}}
+
 
 /* Pixel tutorial panel based on the provided layout */
 .howto-overlay{padding:16px;background:rgba(29,35,31,.72)}
@@ -650,3 +692,4 @@ body.is-traveling .route-status{animation:route-status-pulse .75s ease-in-out in
   .howto-actions .btn{min-height:42px}
   .tutorial-bubble{width:min(360px,calc(100vw - 20px));padding:10px}
 }
+
