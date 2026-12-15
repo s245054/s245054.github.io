@@ -512,14 +512,14 @@ function preferenceMet(pref,slot,id){
 
 function score(){
   let ids=passengerIds(),outcomes=ids.map(id=>{const pref=preferenceFor(id),slot=slotById[assigned[id]],met=preferenceMet(pref,slot,id);return {id,pref,met}}),satisfied=outcomes.filter(x=>x.met).length;
-  let points=Math.round(100*satisfied/ids.length);stageScores[stage]=points;total=stageScores.reduce((sum,value)=>sum+(value||0),0);let isLastStage=stage===stages.length-1;
+  let points=Math.round(100*satisfied/ids.length);stageScores[stage]=points;total=stageScores.reduce((sum,value)=>sum+(value||0),0);
   document.getElementById('resultStars').textContent=points===100?'★★★':points>=60?'★★☆':'★☆☆';
   document.getElementById('resultTitle').textContent=points===100?'100%達成！完璧な案内！':points>=60?'いい感じの旅！':'次はもっといい旅に';
-  document.getElementById('resultText').innerHTML=`満足度 <b>${points}%</b><br>希望達成 ${satisfied} / ${ids.length}人${isLastStage?'<br><b>次はいよいよ企救丘の終点へ！</b>':''}`;
+  document.getElementById('resultText').innerHTML=`満足度 <b>${points}%</b><br>希望達成 ${satisfied} / ${ids.length}人`;
   if(stage===0){document.getElementById('resultText').innerHTML+='<span class="carryover-note">配置した人は次の駅まで乗車</span>';}
   document.getElementById('resultFeedback').innerHTML=outcomes.map(({id,pref,met})=>`<div class="feedback-row ${met?'feedback-ok':'feedback-miss'}"><b>${met?'✓ 達成':'・未達'} ${names[id]}</b><span class="feedback-pref">：${pref.text}</span></div>`).join('');
   document.getElementById('resultIcon').textContent=points===100?'🌟🚝':'🚝';
-  document.getElementById('resultNext').textContent=isLastStage?'企救丘・ゴールへ →':'つぎの駅へ →';
+  document.getElementById('resultNext').textContent='つぎの駅へ →';
   document.getElementById('result').classList.add('show');
 }
 
