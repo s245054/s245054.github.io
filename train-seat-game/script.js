@@ -523,7 +523,7 @@ function score(){
   document.getElementById('resultText').innerHTML=`満足度 <b>${points}%</b><br>希望達成 ${satisfied} / ${ids.length}人`;
   if(stage===0){document.getElementById('resultText').innerHTML+='<span class="carryover-note">配置した人は次の駅まで乗車</span>';}
   document.getElementById('resultFeedback').innerHTML=outcomes.map(({id,pref,met})=>`<div class="feedback-row ${met?'feedback-ok':'feedback-miss'}"><b>${met?'✓ 達成':'・未達'} ${names[id]}</b><span class="feedback-pref">：${pref.text}</span></div>`).join('');
-  document.getElementById('resultIcon').textContent=points===100?'🌟🚝':'🚝';
+  document.getElementById('resultIcon').textContent=points===100?'':'';
   document.getElementById('resultNext').textContent='つぎの駅へ →';
   document.getElementById('result').classList.add('show');
 }
