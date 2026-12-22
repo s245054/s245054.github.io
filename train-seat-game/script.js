@@ -21,8 +21,8 @@ const basePreferenceTypes=['coupler','door_end','middle','quiet','door_end','mid
 const preferenceCopy={
   stand_strap:['もうすぐ降りるから立っていたい','吊り革につかまりたい'],
   near_driver:['運転席の近くがいい','前の景色を見たい！'],
-  side_north:['景色が見やすい上側の席がいい','上側の席に座りたい'],
-  side_south:['日差しを避けたいから下側の席がいい','下側の席が落ち着く']
+  side_north:['景色が見やすい赤い席がいい','赤い席に座りたい'],
+  side_south:['青い席がいい','青い席が落ち着く']
 };
 
 const stagePreferenceOverrides={
