@@ -452,15 +452,16 @@ function nextStationWarning(){
 function updateNextStationWarning(){
   const dock=document.getElementById('warningDock');
   const bubble=document.getElementById('nextStationWarning');
+  const message=document.getElementById('warningMessage');
   const toggle=document.getElementById('warningToggle');
-  if(!dock||!bubble||!toggle)return;
+  if(!dock||!bubble||!message||!toggle)return;
   const warning=nextStationWarning();
   if(!warning){dock.hidden=true;return}
   dock.hidden=false;
   const isOpen=forecastHiddenStage!==stage;
   bubble.hidden=!isOpen;
-  bubble.textContent=warning.message;
-  toggle.textContent=isOpen?'予告を閉じる':'次駅の予告を見る';
+  message.textContent=warning.message;
+  toggle.hidden=isOpen;
   toggle.setAttribute('aria-expanded',String(isOpen));
 }
 function render(){
@@ -723,6 +724,10 @@ openHowto();
 
 
 document.getElementById('warningToggle').onclick=()=>{
-  forecastHiddenStage=forecastHiddenStage===stage?-1:stage;
+  forecastHiddenStage=-1;
+  updateNextStationWarning();
+};
+document.getElementById('warningClose').onclick=()=>{
+  forecastHiddenStage=stage;
   updateNextStationWarning();
 };
