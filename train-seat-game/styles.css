@@ -776,3 +776,13 @@ body.final-result-open{overflow:hidden}
 @media (orientation:landscape) and (max-height:600px) and (max-width:1100px) and (display-mode:standalone){
   .wrap{padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px))}
 }
+
+/* 次駅で希望をかなえにくくなる場合の予告 */
+.warning-dock{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right, 0px));top:42%;width:min(300px,36vw);display:flex;flex-direction:column;align-items:stretch;gap:6px;pointer-events:none}
+.warning-dock[hidden],.warning-bubble[hidden]{display:none}
+.warning-bubble{position:relative;padding:12px 14px;border:3px solid #3b5048;background:#fff7df;color:#273b38;box-shadow:5px 5px 0 #788469;font:700 14px/1.5 'DotGothic16',sans-serif;overflow-wrap:anywhere;animation:warning-enter .22s ease-out both}
+.warning-bubble:after{content:'';position:absolute;right:-12px;top:18px;width:16px;height:16px;background:#fff7df;border-top:3px solid #3b5048;border-right:3px solid #3b5048;transform:rotate(45deg)}
+.warning-toggle{align-self:flex-end;min-height:36px;padding:5px 9px;border:2px solid #3b5048;background:#78966b;color:#fff7df;box-shadow:3px 3px 0 #405a45;font:700 12px 'DotGothic16',sans-serif;pointer-events:auto;touch-action:manipulation}
+@keyframes warning-enter{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:640px){.warning-dock{top:auto;right:max(8px,env(safe-area-inset-right, 0px));bottom:max(54px,calc(env(safe-area-inset-bottom, 0px) + 42px));width:min(250px,64vw)}.warning-bubble{padding:8px 10px;font-size:12px}.warning-toggle{min-height:32px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.warning-bubble{animation:none}}
