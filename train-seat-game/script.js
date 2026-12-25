@@ -53,7 +53,7 @@ const stages=[
   ['志井駅','乗車中の人を避けてペア席へ。','友だち同士で隣席に',4,4]
 ];
 
-let stage=0,total=0,stageScores=[],reachedGoal=false,assigned={},lockedAssigned={},selected=null,tutorialDismissed=false,tutorialCurrentStep=null,tutorialCurrentTarget=null,isTraveling=false,drawnStationStage=-1;
+let stage=0,total=0,stageScores=[],reachedGoal=false,assigned={},lockedAssigned={},selected=null,tutorialDismissed=false,tutorialCurrentStep=null,tutorialCurrentTarget=null,isTraveling=false,drawnStationStage=-1,forecastHiddenStage=-1,forecastBaselineCache={};
 function passengerIds(){return stagePassengers[stage]}
 const friendOf={6:7,7:6,10:11,11:10};
 const slotData=[...Array.from({length:14},(_,id)=>({id,type:'seat',side:id<7?'north':'south',isNearDriver:[5,6].includes(id%7)})),...Array.from({length:4},(_,i)=>({id:14+i,type:'strap',side:'center',isNearDriver:i===3}))];
@@ -65,8 +65,8 @@ function singlePrefText(type,id){
   return {coupler:'連結部に近い席がいい',door_end:'ドアの横の席がいい',middle:'真ん中の席がいい',quiet:'静かに一人で座りたい'}[type];
 }
 
-function preferenceFor(id){
-  const raw=stagePreferenceOverrides[stage]?.[id]||basePreferenceTypes[id];
+function preferenceFor(id,stageIndex=stage){
+  const raw=stagePreferenceOverrides[stageIndex]?.[id]||basePreferenceTypes[id];
   const types=Array.isArray(raw)?raw:[raw];
   const text=types.map((t,idx)=>{
     const str=singlePrefText(t,id);
@@ -384,6 +384,85 @@ function drawStationView(){
 }
 
 
+function forecastConditionMet(type,slot,id,placements,fixed){
+  if(!slot)return false;
+  switch(type){
+    case 'stand_strap':return slot.type==='strap';
+    case 'near_driver':return slot.isNearDriver;
+    case 'side_north':return slot.type==='seat'&&slot.side==='north';
+    case 'side_south':return slot.type==='seat'&&slot.side==='south';
+    case 'coupler':return slot.type==='seat'&&slot.id%7===0;
+    case 'door_end':return slot.type==='seat'&&[1,2,4,5].includes(slot.id%7);
+    case 'middle':return slot.type==='seat'&&slot.id%7===3;
+    case 'friend':return areNeighbors(slot.id,placements[friendOf[id]]);
+    case 'quiet':return slot.type==='seat'&&!Object.entries({...fixed,...placements}).some(([otherId,otherSlot])=>Number(otherId)!==id&&areNeighbors(slot.id,otherSlot));
+    default:return true;
+  }
+}
+
+function canFutureStageReachAll(targetStage,fixed={}){
+  const ids=stagePassengers[targetStage]||[];
+  const used=new Set(Object.values(fixed));
+  const freeSlots=slotData.filter(slot=>!used.has(slot.id));
+  if(ids.length>freeSlots.length)return false;
+  const prefs=new Map(ids.map(id=>[id,preferenceFor(id,targetStage)]));
+  const ordered=[...ids].sort((a,b)=>{
+    const count=id=>freeSlots.filter(slot=>prefs.get(id).types.every(type=>type==='friend'||type==='quiet'||forecastConditionMet(type,slot,id,{},fixed))).length;
+    return count(a)-count(b);
+  });
+  const placements={};
+  function search(index){
+    if(index===ordered.length){
+      return ids.every(id=>{
+        const slot=slotById[placements[id]];
+        return prefs.get(id).types.every(type=>forecastConditionMet(type,slot,id,placements,fixed));
+      });
+    }
+    const id=ordered[index],pref=prefs.get(id);
+    for(const slot of freeSlots){
+      if(used.has(slot.id))continue;
+      if(!pref.types.every(type=>type==='friend'||type==='quiet'||forecastConditionMet(type,slot,id,placements,fixed)))continue;
+      used.add(slot.id);placements[id]=slot.id;
+      if(search(index+1))return true;
+      delete placements[id];used.delete(slot.id);
+    }
+    return false;
+  }
+  return search(0);
+}
+
+function nextStationWarning(){
+  const targetStage=stage+1;
+  if(targetStage>=stages.length||Object.keys(assigned).length===0)return null;
+  if(forecastBaselineCache[targetStage]===undefined)forecastBaselineCache[targetStage]=canFutureStageReachAll(targetStage,{});
+  if(!forecastBaselineCache[targetStage]||canFutureStageReachAll(targetStage,assigned))return null;
+  const ids=stagePassengers[targetStage]||[];
+  const occupied=Object.values(assigned);
+  const directlyBlocked=ids.filter(id=>{
+    const types=preferenceFor(id,targetStage).types;
+    return !slotData.some(slot=>!occupied.includes(slot.id)&&types.every(type=>type==='friend'||forecastConditionMet(type,slot,id,{},assigned)));
+  });
+  const affected=directlyBlocked.length?directlyBlocked:ids;
+  const namesText=affected.map(id=>names[id]).join('・');
+  return {station:stages[targetStage][0],message:directlyBlocked.length
+    ?`次は${stages[targetStage][0]}。 ${namesText}さんの希望をかなえにくくなりそう。今の席を入れ替えてね。`
+    :`次は${stages[targetStage][0]}。希望をかなえられる組み合わせが足りなくなりそう。今の席を入れ替えてね。`};
+}
+
+function updateNextStationWarning(){
+  const dock=document.getElementById('warningDock');
+  const bubble=document.getElementById('nextStationWarning');
+  const toggle=document.getElementById('warningToggle');
+  if(!dock||!bubble||!toggle)return;
+  const warning=nextStationWarning();
+  if(!warning){dock.hidden=true;return}
+  dock.hidden=false;
+  const isOpen=forecastHiddenStage!==stage;
+  bubble.hidden=!isOpen;
+  bubble.textContent=warning.message;
+  toggle.textContent=isOpen?'予告を閉じる':'次駅の予告を見る';
+  toggle.setAttribute('aria-expanded',String(isOpen));
+}
 function render(){
   const [title,desc]=stages[stage];
   const ids=passengerIds();
@@ -456,6 +535,7 @@ function render(){
   const lockedCount=Object.keys(lockedAssigned).length;
   document.getElementById('toast').textContent=Object.keys(assigned).length===count?'配置OK！採点しよう':(lockedCount>0?`乗車中 ${lockedCount}人`:'');
   updateTutorial();
+  updateNextStationWarning();
 }
 
 function seatClick(i){
@@ -641,3 +721,8 @@ document.getElementById('howtoStart').onclick=continueHowto;
 render();
 openHowto();
 
+
+document.getElementById('warningToggle').onclick=()=>{
+  forecastHiddenStage=forecastHiddenStage===stage?-1:stage;
+  updateNextStationWarning();
+};
